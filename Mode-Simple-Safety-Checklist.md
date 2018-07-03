@@ -8,7 +8,7 @@ router | 🔧 |  | | | config('laravelfly.BaseServices')['router']
 router.routes | 🔧 |  |  √ | props are associate arrays| LARAVELFLY_SERVICES['routes'] and config('laravelfly.BaseServices')['router.obj.routes']
 url(UrlGenerator) |  🔧 |  | | | config('laravelfly.BaseServices')['url']
 redirect(Redirector) |  √ |  | | | config('laravelfly.BaseServices')['url']
-Facade | √  |  Facade::clearResolvedInstances   | NA | | 
+Facade | √  | clearResolvedInstances   | NA | | 
 config | 🔧  |  FLY | 🔧 | Methods push and prepend | LARAVELFLY_SERVICES['config']
 PHP Config | 🖏  | should not changed in any requests | NA |  | 
 
