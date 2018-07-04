@@ -24,6 +24,7 @@ auth  | 🖏| Dict, **customCreators** with same name should keep same | √ | |
 GateContract::class | √ | Dict| √ | afterCallbacks and beforeCallbacks can append |
 cookie(CookieJar) | 🖏  |  Dict. props **path, domain, secure and sameSite** should keep same. | √ | | CookieServiceProvider in config('laravel.providers_on_worker') 
 Pagination | 🖏  |  **static props like currentPathResolver, ...** in Pagination\AbstractPaginator should keep same. | √ | | 
+hash | 🖏 | the values of hash driver should keep same | √ | |  
 log | √  |  | √ | |  
 view.finder | √  |  Dict   | √ | addNamespace offen called by loadViewsFrom of ServiceProviders such as PaginationServiceProvider.|  
 
