@@ -24,11 +24,13 @@ auth  | 🖏| Dict, **customCreators** with same name should keep same | √ | |
 GateContract::class | √ | Dict| √ | afterCallbacks and beforeCallbacks can append |
 cookie(CookieJar) | 🖏  |  Dict. props **path, domain, secure and sameSite** should keep same. | √ | | CookieServiceProvider in config('laravel.providers_on_worker') 
 Pagination | 🖏  |  **static props like currentPathResolver, ...** in Pagination\AbstractPaginator should keep same. | √ | | 
-hash | 🖏 | the values of hash driver should keep same | √ | |  
+hash | 🖏 | the values of hash driver should keep same[2] | √ | |  
 log | √  |  | √ | |  
 view.finder | √  |  Dict   | √ | addNamespace offen called by loadViewsFrom of ServiceProviders such as PaginationServiceProvider.|  
 
 [1]: Props routes and request of url would update (registerUrlGenerator) and also routeGenerator when setRequest.
+[2]: BcryptHasher: rounds； ArgonHasher: memory,time, threads 
+
 - 🔧: configurable
 - 🖏: works well in most cases, except basic config different in different requests. for example, UrlGenerator::$formatHostUsing is a callback/closure and keep same in most projects.But if your project has different formatHostUsing, plus hack work is needed.
 - 🔧🖏: configurable, and works well in most cases after configration.
