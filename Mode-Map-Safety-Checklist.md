@@ -35,7 +35,7 @@ view.finder | √  |  Dict   | √ | addNamespace offen called by loadViewsFrom 
 - 🖏: works well in most cases, except basic config different in different requests. for example, UrlGenerator::$formatHostUsing is a callback/closure and keep same in most projects.But if your project has different formatHostUsing, plus hack work is needed.
 - 🔧🖏: configurable, and works well in most cases after configration.
 - NA: not applicable
-🕅: __macros__ with same name should keep same.In Mode Map, Laravel Macros are not supported to avoid data pollution, because in most situations macros are always same.
+- 🕅: __macros__ with same name should keep same.In Mode Map, Laravel Macros are not supported to avoid data pollution, because in most situations macros are always same.
 
 
 ###  clone👀 and Stale Reference
