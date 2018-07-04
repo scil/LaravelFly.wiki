@@ -30,8 +30,8 @@ view.finder | √  |  Dict   | √ | addNamespace offen called by loadViewsFrom 
 
 ***
 
-[1]: Props routes and request of url would update (registerUrlGenerator) and also routeGenerator when setRequest.
-[2]: BcryptHasher: rounds； ArgonHasher: memory,time, threads 
+- [1]: Props routes and request of url would update (registerUrlGenerator) and also routeGenerator when setRequest.
+- [2]: BcryptHasher: rounds； ArgonHasher: memory,time, threads 
 
 *** 
 
