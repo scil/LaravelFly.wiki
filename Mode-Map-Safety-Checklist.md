@@ -28,6 +28,8 @@ hash | 🖏 | the values of hash driver should keep same[2] | √ | |
 log | √  |  | √ | |  
 view.finder | √  |  Dict   | √ | addNamespace offen called by loadViewsFrom of ServiceProviders such as PaginationServiceProvider.|  
 
+***
+
 [1]: Props routes and request of url would update (registerUrlGenerator) and also routeGenerator when setRequest.
 [2]: BcryptHasher: rounds； ArgonHasher: memory,time, threads 
 
@@ -38,7 +40,8 @@ view.finder | √  |  Dict   | √ | addNamespace offen called by loadViewsFrom 
 - 🕅: __macros__ with same name should keep same.In Mode Map, Laravel Macros are not supported to avoid data pollution, because in most situations macros are always same.
 
 
-###  clone👀 and Stale Reference
+##  clone👀 and Stale Reference
+
 `clone` creates new objects. Give an object X1, and another object Y holding a ref to X1, in a new request X1 is cloned to produce a new object X2, but object Y is still holding X1, not X2. So developers and users should pay some attention to this kind of relations.
 
 The second problem is that by default `clone` does not clone props of type closure or object. 
