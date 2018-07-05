@@ -24,14 +24,14 @@ auth  | 🖏| Dict, **customCreators** with same name should keep same | √ | |
 GateContract::class | √ | Dict| √ | afterCallbacks and beforeCallbacks can append |
 cookie(CookieJar) | 🔧  |  Dict. | √ | |  LARAVELFLY_SERVICES['cookie']
 Pagination | 🖏  |  **static props like currentPathResolver, ...** in Pagination\AbstractPaginator should keep same. | √ | | 
-hash | 🖏 | the values of hash driver should keep same[2] | √ | |  
+hash | 🔧 | clone | √ | |  
 log | √  |  | √ | |  
 view.finder | √  |  Dict   | √ | addNamespace offen called by loadViewsFrom of ServiceProviders such as PaginationServiceProvider.|  
 
 ***
 
 - [1]: Props routes and request of url would update (registerUrlGenerator) and also routeGenerator when setRequest.
-- [2]: BcryptHasher: rounds； ArgonHasher: memory,time, threads 
+
 
 *** 
 
