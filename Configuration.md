@@ -6,30 +6,11 @@
 2. Edit server config file  
 `<project_root_dir>/fly.conf.php`.
 
-3. Edit app config file `<project_root_dir>/config/laravelfly.php`. (produced by `php artisan vendor:publish --tag=fly-app`)  
+3. Publish app config file  
+`php artisan vendor:publish --tag=fly-app`  .  
+
+4. Edit app config file `<project_root_dir>/config/laravelfly.php`.   
 Note: items prefixed with "/** depends " deverve your consideration.
-
-
-## Optional Config
-
-* `composer require --dev "eaglewu/swoole-ide-helper:dev-master"` , which is useful in IDE development.
-
-* Config and restart nginx: swoole http server lacks some http functions, so it's better to use swoole with other http servers like nginx. There is a nginx site conf example at `vendor/scil/laravel-fly/config/nginx+swoole.conf`.
-
-
-* if you want to use mysql persistent, add following to config/database.php
-```
-'options' => [
-    PDO::ATTR_PERSISTENT => true,
-],
-```
-* In Mode Map, MySql coroutine can be used. Add `'coroutine' => true,` to config/database. This feature is still under dev.And you must disable xdebug or similar library.
-```
-'mysql' => [
-    'driver' => 'mysql',
-    'coroutine' => true,
-],
-```
 
 
 ## Two optional steps to allow you use same code for LaravelFly and PHP-FPM
@@ -54,7 +35,32 @@ class Kernel extends WhichKernel
 
 2. If you use tinker(), put this line at the top of `public/index.php` :  
 ` function tinker(){ return '';} `  
+
 This line avoids error `Call to undefined function tinker()`  when you use php-fpm with tinker() left in your code.
+
+
+
+## Optional Config
+
+* `composer require --dev "eaglewu/swoole-ide-helper:dev-master"` , which is useful in IDE development.
+
+* Config and restart nginx: swoole http server lacks some http functions, so it's better to use swoole with other http servers like nginx. There is a nginx site conf example at `vendor/scil/laravel-fly/config/nginx+swoole.conf`.
+
+
+* if you want to use mysql persistent, add following to config/database.php
+```
+'options' => [
+    PDO::ATTR_PERSISTENT => true,
+],
+```
+* In Mode Map, MySql coroutine can be used. Add `'coroutine' => true,` to config/database. This feature is still under dev.And you must disable xdebug or similar library.
+```
+'mysql' => [
+    'driver' => 'mysql',
+    'coroutine' => true,
+],
+```
+
 
 
 ## Config examples for Third Party Serivce
