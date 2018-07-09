@@ -58,4 +58,5 @@ clone👀 means LaravelFly has handled the Stale Reference problems in Laravel O
 
 ## Items that may eat memory but under control
 
-- hack: Router::middlewareStable and static $cache in gatherRouteMiddleware  (file: src/fly/Router.php)
+- hack: Router::middlewareStable and static $cache in method gatherRouteMiddleware  (file: src/fly/Router.php)
+- every route binds an instance of controller: Route::getController() and $this->controller 
