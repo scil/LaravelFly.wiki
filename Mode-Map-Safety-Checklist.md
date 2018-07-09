@@ -56,3 +56,6 @@ Objects url and routes have ref in Laravel offical objects , but rarely have ref
 clone👀 means LaravelFly has handled the Stale Reference problems in Laravel Official objects.
 
 
+## Items that may eat memory but under control
+
+- hack: Router::middlewareStable and static $cache in gatherRouteMiddleware  (file: src/fly/Router.php)
