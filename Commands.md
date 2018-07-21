@@ -13,14 +13,11 @@ Note: LaravelFly will not supply an artisan command to run server, for the sake 
 
 ## Stop
 
-Two methods:
-
-* Execute 
 ```
 php vendor/scil/laravel-fly/bin/fly stop [$server_config_file]
 ```
 
-* in php code file, you can make your own swoole http server by extending 'LaravelFly\Server\HttpServer', and use `$this->server->shutdown();` .
+Another method is in php code file, making your own swoole http server by extending 'LaravelFly\Server\HttpServer' or creating a event handler, and use `$this->server->shutdown();` .
 
 
 ## Restart
@@ -43,10 +40,10 @@ php -dxdebug.remote_host=192.168.1.2  vendor/scil/laravel-fly/bin/fly <start|sto
 ```
 replace 192.168.1.2 with your ip where phpstorm is.
 
-Note: swoole 4.0 may not support xdebug totally.
+Note: 
+- swoole 4.0 may not support xdebug totally.
+- composer update/require may slow when enable XDebug in CLI environment
 
-### About XDebug
-composer update/require may slow when enable XDebug in CLI environment
 
 
 ## Reload All Workers Gracefully: swoole server reloading
