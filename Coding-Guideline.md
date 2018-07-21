@@ -1,6 +1,6 @@
 ## global vars are not global any more
 
-Global vars are only global in single swoole worker.
+Global vars are only global in single swoole worker.It's better not to use super global vars like $_GET, $_POST.
 
 Swoole workers run in different process, vars are not shared by different workers. 
 
@@ -15,10 +15,25 @@ name | replacement
 header | Laravel Api: $response->header
 setcookie | Laravel Api: $response->cookie
 
-## Mode Map
+## Consistency Requirements
+
+1. php configuration should keep same in any requests. Any changes of php configuration must be made before any requests (that is, made on worker ).
+
+2. static props should keep consistent.
+
+    1. Illuminate\Pagination\Paginator: **currentPathResolver,currentPageResolver,viewFactoryResolver,defaultView,defaultSimpleView** .
+    
+    2. Illuminate\Database\Eloquent\Model: **globalScopes** ( [Global Scopes](https://laravel.com/docs/5.6/eloquent#global-scopes) ) is an associated array, its values on the same key should always be same. For example, follwing code should not coexist in a project, because global scope 'age' means different closure.They should be merged into single closure.  
+    ```
+    static::addGlobalScope('age', function (Builder $builder) {
+            $builder->where('age', '>', 200);
+    });
+    
+    static::addGlobalScope('age', function (Builder $builder) {
+            $builder->where('age', '>', 200000000000000000000000000);
+    });
+    ```
+
+3 In Mode Map, If you use [Laravel Macros](https://tighten.co/blog/the-magic-of-laravel-macros), an object's [Macros](https://tighten.co/blog/the-magic-of-laravel-macros/) with same name should always be same if the object is made on worker.
 
 Mode Map uses coroutine, so different requests can be handled by server concurrently. Suppose the server is handling a request, meet `co::sleep(3)` , then it goes to handle another request, later go back to the first request.
-
-There are some tips:
-* Do not use super global vars like $_GET, $_POST.
-* If you use [Laravel Macros](https://tighten.co/blog/the-magic-of-laravel-macros), make sure they are always same in all of the requests. 
