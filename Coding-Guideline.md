@@ -1,5 +1,3 @@
-# Tips for use
-
 ## global vars are not global any more
 
 Global vars are only global in single swoole worker.
