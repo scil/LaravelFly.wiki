@@ -3,7 +3,7 @@
   * [Commands](https://github.com/scil/LaravelFly/wiki/Commands)
 - Coding Guideline
   * [Requirement](https://github.com/scil/LaravelFly/wiki/Coding-Requirement)
-  * [Best-Practice](https://github.com/scil/LaravelFly/wiki/Best-Practice)
+  * [Best Practice](https://github.com/scil/LaravelFly/wiki/Best-Practice)
 - Design
   * [Basicis](https://github.com/scil/LaravelFly/wiki/Design-Basics)
   * [Design Rule](https://github.com/scil/LaravelFly/wiki/Design-Rule)
