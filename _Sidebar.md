@@ -1,7 +1,9 @@
 - Start
   * [Configuration](https://github.com/scil/LaravelFly/wiki/Configuration)
   * [Commands](https://github.com/scil/LaravelFly/wiki/Commands)
-  * [Coding Guideline](https://github.com/scil/LaravelFly/wiki/Coding-Guideline)
+- Coding Guideline
+  * [Requirement](https://github.com/scil/LaravelFly/wiki/Coding-Requirement)
+  * [Best-Practice](https://github.com/scil/LaravelFly/wiki/Best-Practice)
 - Design
   * [Basicis](https://github.com/scil/LaravelFly/wiki/Design-Basics)
   * [Design Rule](https://github.com/scil/LaravelFly/wiki/Design-Rule)
