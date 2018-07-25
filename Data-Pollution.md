@@ -4,12 +4,26 @@ Global variables and static members have similar problems.
 
 Mode Map is more complicated than Mode Simple. Requests are not handled one by one.
 
-There are three solutions..
+There are three solutions.
+
+## Solution 1st
 
 The first is to backup some objects before any request, and restore them after each request .`\LaravelFly\Application` extends `\Illuminate\Foundation\Application` , use method "backUpOnWorker" to backup, and use method "restoreAfterRequest" to restore.This method is call Mode Simple. Mode Simple only handle laravel's key objects, such as app, event. 
  
 This solution can not use swoole's coroutine.
 
+## Solution 2nd
+
 The second is to clone or create new objects such as app/event/.. for each request. 
 
+This is what [laravel-swoole] does.
+
+## Solution 3rd
+
 The third is to refactor laravel's services, moving related members to a new associative array with coroutine id as keys. This method is called Mode Map.
+
+## LaravelFly's choice
+
+Mode Simple uses Sollution 1.
+
+Mode Map uses Sollution 3 plus a little Sollution 2 ( by default, only objects url and routes are cloned because they are  rarely referenced by your code)
