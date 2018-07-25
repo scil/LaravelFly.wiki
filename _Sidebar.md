@@ -2,6 +2,10 @@
   * [Configuration](https://github.com/scil/LaravelFly/wiki/Configuration)
   * [Commands](https://github.com/scil/LaravelFly/wiki/Commands)
   * [Coding Guideline](https://github.com/scil/LaravelFly/wiki/Coding-Guideline)
+- Design
+  * [Basicis](https://github.com/scil/LaravelFly/wiki/Design-Basics)
+  * [Design Rule](https://github.com/scil/LaravelFly/wiki/Design-Rule)
+  * [Data Pollution](https://github.com/scil/LaravelFly/wiki/Data-Pollution)
 - Mode Simple
   * [Safety Checklist](https://github.com/scil/LaravelFly/wiki/Mode-Simple-Safety-Checklist)
   * [Worker Flow](https://github.com/scil/LaravelFly/wiki/Worker-Flow)
