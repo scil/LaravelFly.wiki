@@ -36,24 +36,17 @@ view.finder | √  |  Dict   | √ | addNamespace offen called by loadViewsFrom 
 *** 
 
 - 🔧: configurable
+
 - 🖏: works well in most cases, except basic config different in different requests. for example, UrlGenerator::$formatHostUsing is a callback/closure and keep same in most projects.But if your project has different formatHostUsing, plus hack work is needed.
+
 - 🔧🖏: configurable, and works well in most cases after configration.
+
 - NA: not applicable
+
 - 🕅: __macros__ with same name should keep same.In Mode Map, Laravel Macros are not supported to avoid data pollution, because in most situations macros are always same.
 
-***
+- clone👀 means LaravelFly has handled the [Stale Reference](https://github.com/scil/LaravelFly/wiki/clone-and-Stale-Reference) problems in Laravel Official objects.
 
-##  clone👀 and Stale Reference
-
-`clone` creates new objects. Give an object X1, and another object Y holding a ref to X1, in a new request X1 is cloned to produce a new object X2, but object Y is still holding X1, not X2. So developers and users should pay some attention to this kind of relations.
-
-The second problem is that by default `clone` does not clone props of type closure or object. 
-
-The third problem is that clone maybe sometimes destroy the method `rebinding` in Laravel container.
-
-Objects url and routes have ref in Laravel offical objects , but rarely have ref in your code. So `clone` is used. While other objects, such as event, are used widely in your code, so `clone` is not used, trait `Dict` is used.
-
-clone👀 means LaravelFly has handled the Stale Reference problems in Laravel Official objects.
 
 
 ## Items that may eat memory but under control
