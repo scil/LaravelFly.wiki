@@ -5,7 +5,7 @@ item  | new instance | App | Facade  |  other objects | service providers | cont
 request | $this->createLaravelRequest($request) |  √ <br> $this->app->instance('request', $request); | √ <br> Facade::clearResolvedInstance('request'); | √ <br> 1. url.request: $app['url']->setRequest($request);.| - | - 
 url | clone $this->make('url')) | √  | √ | -  | - | - 
 routes  |clone static::$corDict[WORKER_COROUTINE_ID]['routes']; (when !LARAVELFLY_SERVICES['routes']) | √  | √ | √ <br> 1. router.routes: static::$corDict[$cid]['routes'] = $newRoutes; <br>2. url.routes: $app['url']->setRoutes($routes); | - | - 
-hash | $this->drivers[$name] = clone $drive; |  -  | - | -  | - | - 
+drivers in hash | $this->drivers[$name] = clone $drive; |  -  | - | -  | - | - 
 
 # on Base Items
 
