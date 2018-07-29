@@ -29,6 +29,6 @@ The "$bootstrappers" is what Laravel do before handling a request, LaravelFly ex
 
 In Mode Simple, "RegisterProviders" is placed on "WorkerStart", while "BootProviders" is placed on "request". That means, all providers are registered before any requests and booted after each request.The only exception is, providers in "config('laravelfly.providers_in_request')" are registered and booted after each request.
 
-In Mode Map, providers in "config('laravelfly.providers_on_worker')" are registered and booted before any request. Other providers are treated as providers_in_request. 
+In Mode Map, providers in "config('laravelfly.providers_on_worker')" are registered and booted before any request. Other providers are treated like Mode Simple. 
 
 And In Mode Map, you can define which singleton services to made before any request in "config('laravelfly.providers_in_worker')".
