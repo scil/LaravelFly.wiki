@@ -40,4 +40,13 @@ Mode Map uses coroutine, so different requests can be handled by server concurre
 
 # Coroutine
 
-- Coroutine can not be used in route files, as there is no coroutine refactor for 'groupStack' in fly\Router.php.
+- Coroutine can not be used with route definition in route files, as there is no coroutine refactor for 'groupStack' in fly\Router.php.
+   ```
+    Route::get('/', 'Controller@home');
+   
+    co::sleep(100); // this line is not valid, as it will be required by Router.php
+   
+    Route::get('/test', function () {
+       co::sleep(100); // this line is valid.
+   });
+   ```
