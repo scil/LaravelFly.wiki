@@ -1,4 +1,4 @@
-## global vars are not global any more
+# global vars are not global any more
 
 Global vars are only global in single swoole worker.It's better not to use super global vars like $_GET, $_POST.
 
@@ -8,14 +8,14 @@ Methods to share vars between workers:
 * Swoole tools like Table, Channel, ...
 * Yac, Redis, Memcached, ...
 
-## php functions useless in LaravelFly
+# php functions useless in LaravelFly
 
 name | replacement
 ------------ | ------------ 
 header | Laravel Api: $response->header
 setcookie | Laravel Api: $response->cookie
 
-## Consistency Requirements
+# Consistency Requirements
 
 1. php configuration should keep same in any requests. Any changes of php configuration must be made before any requests (that is, made on worker ).
 
@@ -37,3 +37,7 @@ setcookie | Laravel Api: $response->cookie
 3 In Mode Map, If you use [Laravel Macros](https://tighten.co/blog/the-magic-of-laravel-macros), an object's [Macros](https://tighten.co/blog/the-magic-of-laravel-macros/) with same name should always be same if the object is made on worker.
 
 Mode Map uses coroutine, so different requests can be handled by server concurrently. Suppose the server is handling a request, meet `co::sleep(3)` , then it goes to handle another request, later go back to the first request.
+
+# Coroutine
+
+- Coroutine can not be used in route files, as there is no coroutine refactor for 'groupStack' in fly\Router.php.
