@@ -53,14 +53,27 @@ This line avoids error `Call to undefined function tinker()`  when you use php-f
     PDO::ATTR_PERSISTENT => true,
 ],
 ```
-* In Mode Map, MySql coroutine can be used. Add `'coroutine' => true,` to config/database. This feature is still under dev.And you must disable xdebug or similar library.
+* In Mode Map, MySql coroutine can be used. Change the driver of MySQL connection to sw-co-mysql in file config/database.php.
 ```
-'mysql' => [
-    'driver' => 'mysql',
-    'coroutine' => true,
+'connections' => [
+    //...
+    'mysql-co' => [
+        //'driver'    => 'mysql',
+        'driver'    => 'sw-co-mysql',
+        'host'      => env('DB_HOST', 'localhost'),
+        'port'      => env('DB_PORT', 3306),
+        'database'  => env('DB_DATABASE', 'forge'),
+        'username'  => env('DB_USERNAME', 'forge'),
+        'password'  => env('DB_PASSWORD', ''),
+        'charset'   => 'utf8mb4',
+        'collation' => 'utf8mb4_unicode_ci',
+        'prefix'    => '',
+        'strict'    => true,
+    ],
+    //...
 ],
 ```
-
+This feature depends on [laravel-s](https://github.com/hhxsv5/laravel-s#coroutine-mysql).
 
 
 ## Config examples for Third Party Serivce
