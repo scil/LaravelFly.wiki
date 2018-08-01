@@ -61,7 +61,7 @@ This line avoids error `Call to undefined function tinker()`  when you use php-f
     ...
 ],
 ```
-This feature depends on [laravel-s](https://github.com/hhxsv5/laravel-s#coroutine-mysql).
+This feature depends on [laravel-s](https://github.com/hhxsv5/laravel-s#coroutine-mysql) and still under dev.
 
 
 ## Config examples for Third Party Serivce
