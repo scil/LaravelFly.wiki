@@ -21,7 +21,9 @@ setcookie | Laravel API: $response->cookie
 
 2. constants should keep same in all requests. 
 
-3. static props should keep consistent.
+3. Super global vars like $_GET, $_POST should not be used.
+
+4. static props should keep consistent.
 
     1. Illuminate\Pagination\Paginator: **currentPathResolver,currentPageResolver,viewFactoryResolver,defaultView,defaultSimpleView** .
     
@@ -65,4 +67,3 @@ Mode Map uses coroutine, so different requests can be handled by server concurre
    });
    ```
 
-- Super global vars like $_GET, $_POST should not be used.
