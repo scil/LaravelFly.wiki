@@ -12,8 +12,8 @@ Methods to share vars between workers:
 
 name | replacement
 ------------ | ------------ 
-header | Laravel Api: $response->header
-setcookie | Laravel Api: $response->cookie
+header | Laravel API: $response->header
+setcookie | Laravel API: $response->cookie
 
 # Consistency Requirements
 
