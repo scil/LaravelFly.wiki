@@ -19,7 +19,9 @@ setcookie | Laravel Api: $response->cookie
 
 1. php configuration should keep same in any requests. Any changes of php configuration must be made before any requests (that is, made on worker ).
 
-2. static props should keep consistent.
+2. constants should keep same in all requests. 
+
+3. static props should keep consistent.
 
     1. Illuminate\Pagination\Paginator: **currentPathResolver,currentPageResolver,viewFactoryResolver,defaultView,defaultSimpleView** .
     
@@ -32,19 +34,31 @@ setcookie | Laravel Api: $response->cookie
     static::addGlobalScope('age', function (Builder $builder) {
             $builder->where('age', '>', 200000000000000000000000000);
     });
+
+    // The two addGlobalScope above should be merged into one, like this:
+
+    static::addGlobalScope('age', function (Builder $builder) {
+        if(Request::has('age'))
+            $builder->where('age', '>', 200);
+        else
+            $builder->where('age', '>', 200000000000000000000000000);
+    });
     ```
 
-3 In Mode Map, If you use [Laravel Macros](https://tighten.co/blog/the-magic-of-laravel-macros), an object's [Macros](https://tighten.co/blog/the-magic-of-laravel-macros/) with same name should always be same if the object is made on worker.
+    3. In Mode Map, If you use [Laravel Macros](https://tighten.co/blog/the-magic-of-laravel-macros), an object's [Macros](https://tighten.co/blog/the-magic-of-laravel-macros/) with same name should always be same if the object is made on worker, like addGlobalScope.
+
+
+# Coroutine Requirement
+
 
 Mode Map uses coroutine, so different requests can be handled by server concurrently. Suppose the server is handling a request, meet `co::sleep(3)` , then it goes to handle another request, later go back to the first request.
-
-# Coroutine
 
 - Coroutine can not be used with route definition in route files, as there is no coroutine refactor for 'groupStack' in fly\Router.php.
    ```
     Route::get('/', 'Controller@home');
    
-    co::sleep(100); // this line is not valid, as it will be required by Router.php
+    // this line is not valid, as it will be executed by Router.php which has no coroutine support for groupStack
+    co::sleep(100); 
    
     Route::get('/test', function () {
        co::sleep(100); // this line is valid.
