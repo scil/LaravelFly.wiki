@@ -11,6 +11,6 @@
   * [clone and Stale Reference](https://github.com/scil/LaravelFly/wiki/clone-and-Stale-Reference) 
 - Dev about Mode Map
   * [Safety Checklist](https://github.com/scil/LaravelFly/wiki/Mode-Map-Safety-Checklist)
-- Dev about Mode Simple
+- Dev about Mode Backup
   * [Safety Checklist](https://github.com/scil/LaravelFly/wiki/Mode-Simple-Safety-Checklist)
   * [Worker Flow](https://github.com/scil/LaravelFly/wiki/Worker-Flow)
