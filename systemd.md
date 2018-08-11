@@ -23,3 +23,18 @@ LimitNOFILE=65535
 [Install]
 WantedBy=multi-user.target graphical.target
 ```
+
+
+After that
+```
+sudo systemctl --system daemon-reload
+
+sudo systemctl start  laravelfly_NAME
+
+sudo systemctl status laravelfly_NAME
+
+sudo systemctl reload laravelfly_NAME
+
+sudo systemctl stop   laravelfly_NAME
+
+```
