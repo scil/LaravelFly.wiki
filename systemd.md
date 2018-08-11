@@ -1,0 +1,24 @@
+suppose a laravel project is located /www/NAME
+
+create a file named like /etc/systemd/system/laravelfly_NAME.service
+
+```
+[Unit]
+Description=laravelfly NAME
+After=network.target,syslog.target
+
+[Service]
+ExecStart=/usr/bin/php vendor/scil/laravel-fly/bin/fly start fly.conf.php
+ExecReload=/bin/kill -USR1 $MAINPID
+ExecStop=/bin/kill -s TERM $MAINPID
+
+Type=simple
+
+User=root
+Group=root
+WorkingDirectory=/www/NAME
+PIDFile=/www/NAME/bootstrap/laravel-fly-9501.pid
+LimitNOFILE=65535
+[Install]
+WantedBy=multi-user.target graphical.target
+```
