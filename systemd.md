@@ -19,6 +19,7 @@ Group=root
 WorkingDirectory=/www/NAME
 PIDFile=/www/NAME/bootstrap/laravel-fly-9501.pid
 LimitNOFILE=65535
+
 [Install]
 WantedBy=multi-user.target graphical.target
 ```
