@@ -1,5 +1,10 @@
 suppose a laravel project is located /www/NAME
 
+ensure this in /www/NAME/fly.conf.php
+```
+'daemonize' => false,
+```
+
 create a file named like /etc/systemd/system/laravelfly_NAME.service
 
 ```
