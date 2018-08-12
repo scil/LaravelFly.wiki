@@ -14,6 +14,10 @@ name | replacement
 ------------ | ------------ 
 header | Laravel API: $response->header
 setcookie | Laravel API: $response->cookie
+http_response_code | Laravel API: setStatusCode(404); or abort(404);
+exit/die  | -----(do not use exit/die)
+
+And, do not use flush()/ob_flush()/ob_end_flush()/ob_implicit_flush() for Laravel response.
 
 # Consistency Requirements
 
