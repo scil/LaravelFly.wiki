@@ -1,0 +1,1 @@
+Read [linux kernel](https://wiki.swoole.com/wiki/page/p-server/sysctl.html) if your server needs big concurrency. 
