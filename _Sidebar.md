@@ -3,7 +3,7 @@
   * [Commands](https://github.com/scil/LaravelFly/wiki/Commands)
 - Depoy and OS Configuration
   * [systemd](https://github.com/scil/LaravelFly/wiki/systemd)
-  * [linux kernel](https://wiki.swoole.com/wiki/page/p-server/sysctl.html) Read it if your server needs big concurrency. 
+  * [linux kernel](https://github.com/scil/LaravelFly/wiki/kernel)
 - Coding Guideline
   * [Requirement](https://github.com/scil/LaravelFly/wiki/Coding-Requirement)
   * [Best Practice](https://github.com/scil/LaravelFly/wiki/Best-Practice)
