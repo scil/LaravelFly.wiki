@@ -21,7 +21,7 @@ And, do not use flush()/ob_flush()/ob_end_flush()/ob_implicit_flush() for Larave
 
 # Memory Control Requirements
 
-Like [swooletw/laravel-swoole](https://github.com/swooletw/laravel-swoole/wiki/Z1.-Notices) said, infinitely appending element into static/global variable will lead to memory leak.
+Infinitely appending element into static/global variable will lead to memory leak.
 
 This rule also works for variables in **worker objects**( objects or laravel services that made before any requests ).
 
