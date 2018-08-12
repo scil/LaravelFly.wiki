@@ -34,6 +34,9 @@ After that
 ```
 sudo systemctl --system daemon-reload
 
+# auto start 
+sudo systemctl enable laravelfly_NAME
+
 sudo systemctl start  laravelfly_NAME
 
 sudo systemctl status laravelfly_NAME
