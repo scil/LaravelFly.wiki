@@ -19,6 +19,29 @@ exit/die  | -----(do not use exit/die)
 
 And, do not use flush()/ob_flush()/ob_end_flush()/ob_implicit_flush() for Laravel response.
 
+# Memory Control Requirements
+
+Like [swooletw/laravel-swoole](https://github.com/swooletw/laravel-swoole/wiki/Z1.-Notices) said, infinitely appending element into static/global variable will lead to memory leak.
+
+This rule also works for variables in **worker objects**( objects or laravel services that made before any requests ).
+
+```
+// Some class
+class Test
+{
+    public static $array = [];
+    public static $string = '';
+}
+
+// Controller
+public function test(Request $req)
+{
+    // Memory leak
+    Test::$array[] = $req->input('param1');
+    Test::$string .= $req->input('param2');
+}
+```
+
 # Consistency Requirements
 
 1. php configuration should keep same in any requests. Any changes of php configuration must be made before any requests (that is, made on worker ).
