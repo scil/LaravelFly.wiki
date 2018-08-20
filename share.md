@@ -6,7 +6,9 @@
 
 2. set value
 
-\LaravelFly\Fly::getServer->setIntegerMemory(name, value)
+\LaravelFly\Fly::getServer->setIntegerMemory(name, value, when = null)
+
+arg when is used for [swoole_atomic->cmpset](http://php.net/manual/en/swoole-atomic.cmpset.php)
 
 3. get value
 
