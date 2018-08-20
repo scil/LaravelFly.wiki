@@ -1,4 +1,4 @@
-# share intege vars
+# share integer vars
 
 1. add a new integer var
 
