@@ -12,6 +12,9 @@
   * [Design Rule](https://github.com/scil/LaravelFly/wiki/Design-Rule)
   * [Data Pollution](https://github.com/scil/LaravelFly/wiki/Data-Pollution)
   * [clone and Stale Reference](https://github.com/scil/LaravelFly/wiki/clone-and-Stale-Reference) 
+- New API
+  * [get server](https://github.com/scil/LaravelFly/wiki/get-server)
+  * [share vars between worker process](https://github.com/scil/LaravelFly/wiki/share) 
 - Dev about Mode Map
   * [Safety Checklist](https://github.com/scil/LaravelFly/wiki/Mode-Map-Safety-Checklist)
 - Dev about Mode Backup
