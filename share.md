@@ -1,8 +1,10 @@
 # share integer vars
 
-1. add a new integer var
+see: [swoole atomic](http://php.net/manual/en/class.swoole-atomic.php)
 
-\LaravelFly\Fly::getServer->addIntegerMemory(name, swoole_atomic)
+1. create a new integer var
+
+\LaravelFly\Fly::getServer->newIntegerMemory(name, swoole_atomic)
 
 2. set value
 
@@ -10,6 +12,12 @@
 
 arg when is used for [swoole_atomic->cmpset](http://php.net/manual/en/swoole-atomic.cmpset.php)
 
-3. get value
+3. add/plus
+
+\LaravelFly\Fly::getServer->addIntegerMemory(name, value)
+
+\LaravelFly\Fly::getServer->subIntegerMemory(name, value)
+
+4. get value
 
 \LaravelFly\Fly::getServer->getIntegerMemory(name)
