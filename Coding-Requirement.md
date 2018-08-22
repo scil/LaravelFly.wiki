@@ -1,14 +1,6 @@
-# global vars are not global any more
+# Requirement by swoole
 
-Global vars are only global in single swoole worker.
-
-Swoole workers run in different process, vars are not shared by different workers. 
-
-Methods to share vars between workers:
-* Swoole tools like Table, Channel, ...
-* Yac, Redis, Memcached, ...
-
-# php functions useless in LaravelFly
+## 1. php functions useless in LaravelFly
 
 name | replacement
 ------------ | ------------ 
@@ -19,7 +11,30 @@ exit/die  | -----(do not use exit/die)
 
 And, do not use flush()/ob_flush()/ob_end_flush()/ob_implicit_flush() for Laravel response.
 
-# Memory Control Requirements
+## 2. include/require  and (include/require)_once
+
+According to Laruence's blog [Do NOT USE (include/require)_once](http://www.laruence.com/2012/09/12/2765.html)
+
+- To include the files about `class`/`interface`/`trait`/`function`, sugguest to use (include/require)_once. In other cases, use include/require.
+
+- In the multi-process mode, the child process inherits the parent process resource. Once the parent process includes a file that needs to be executed, the child process will directly return true when it uses require_once(), causing the file to fail to execute. Now, you need to use include/require.
+
+## 3.Other
+
+The max size of `GET` request's header is `8KB`, restricted by `Swoole`, the big `Cookie` will lead to parse `$_COOKIE` fail.
+
+## 4. global vars are not global any more
+
+Global vars are only global in single swoole worker.
+
+Swoole workers run in different process, vars are not shared by different workers. 
+
+Methods to share vars between workers:
+* Swoole tools like Table, Channel, ...
+* Yac, Redis, Memcached, ...
+
+
+## 5. Memory Control Requirements
 
 Infinitely appending element into static/global variable will lead to memory leak.
 
@@ -42,7 +57,9 @@ public function test(Request $req)
 }
 ```
 
-# Consistency Requirements
+# Requirement by LaravelFly
+
+## 1. Consistency Requirements
 
 1. php configuration should keep same in any requests. Any changes of php configuration must be made before any requests (that is, made on worker ).
 
@@ -77,7 +94,7 @@ public function test(Request $req)
     3. In Mode Map, If you use [Laravel Macros](https://tighten.co/blog/the-magic-of-laravel-macros), an object's [Macros](https://tighten.co/blog/the-magic-of-laravel-macros/) with same name should always be same if the object is made on worker, like addGlobalScope.
 
 
-# Coroutine Requirements
+## 2. Coroutine Requirements
 
 Mode Map uses coroutine, so different requests can be handled by server concurrently. Suppose the server is handling a request, meet `co::sleep(3)` , then it goes to handle another request, later go back to the first request.
 
@@ -93,7 +110,7 @@ Mode Map uses coroutine, so different requests can be handled by server concurre
    });
    ```
 
-# controller and Stale Reference
+## 3. controller and Stale Reference
 
 Like  **worker service**, Controllers are not Singleton, but only instanced once for each route.
 ```
@@ -153,14 +170,3 @@ class TestController extends Controller
 }
 ```
 
-# include/require  and (include/require)_once
-
-According to Laruence's blog [Do NOT USE (include/require)_once](http://www.laruence.com/2012/09/12/2765.html)
-
-- To include the files about `class`/`interface`/`trait`/`function`, sugguest to use (include/require)_once. In other cases, use include/require.
-
-- In the multi-process mode, the child process inherits the parent process resource. Once the parent process includes a file that needs to be executed, the child process will directly return true when it uses require_once(), causing the file to fail to execute. Now, you need to use include/require.
-
-# Other
-
-The max size of `GET` request's header is `8KB`, restricted by `Swoole`, the big `Cookie` will lead to parse `$_COOKIE` fail.
