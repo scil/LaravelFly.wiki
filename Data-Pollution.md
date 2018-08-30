@@ -26,4 +26,4 @@ The third is to refactor laravel's services, moving related members to a new ass
 
 Mode Backup uses Sollution 1.
 
-Mode Map uses Sollution 3 plus a little Sollution 2 ( by default, only objects url and routes are cloned because they are  rarely referenced by your code)
+Mode Map uses Sollution 3 plus a little Sollution 2 ( by default, only objects app['url'] and app['routes'] are cloned because they are  rarely referenced by your code)
