@@ -4,7 +4,7 @@ This type of service is also called COROUTINE-FRIENDLY SERVICE, as LaravelFly us
 
 A COROUTINE-FRIENDLY SERVICE that must satisfy folling conditions:
 
-1. singleton. A singleton service is made by by {@link Illuminate\Containe\Application::singleton()} or {@link Illuminate\Containe\Application::instance() }
+1. singleton. A singleton service is made by by Illuminate\Containe\Application::singleton() or Illuminate\Containe\Application::instance()
 
 2. its vars will not change in any requests
 
@@ -14,7 +14,7 @@ If a singleton service does not satisfy the second condition, you can try refact
 
 There are two Traits `LaravelFly\Map\Util\Dict` and `LaravelFly\Map\Util\StaticDic` used by LaravelFly to make a service to be a COROUTINE-FRIENDLY SERVICE.  The first trait handles non-static vars, while the second static vars.
 
-There is a simple example `LaravelFly\Map\IlluminateBase\Dispatcher` which convert Laravel's official service 'event' coroutine-friendly.
+There is a simple example `LaravelFly\Map\IlluminateBase\Dispatcher` which convert Laravel's official service app['event'] coroutine-friendly.
 
  
 # WORKER OBJECT
