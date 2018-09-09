@@ -14,7 +14,12 @@ If a singleton service does not satisfy the second condition, you can try refact
 
 There are two Traits `LaravelFly\Map\Util\Dict` and `LaravelFly\Map\Util\StaticDic` used by LaravelFly to make a service to be a COROUTINE-FRIENDLY SERVICE.  The first trait handles non-static vars, while the second static vars.
 
-There is a simple example `LaravelFly\Map\IlluminateBase\Dispatcher` which convert Laravel's official service app['event'] coroutine-friendly.
+There two simple examples which make Laravel's official service  coroutine-friendly.
+
+service| official | refactor
+----|----|-----
+app['event'] | [Illuminate\Events\Dispatcher](https://github.com/laravel/framework/blob/5.7/src/Illuminate/Events/Dispatcher.php) | [LaravelFly\Map\IlluminateBase\Dispatcher](https://github.com/scil/LaravelFly/blob/master/src/LaravelFly/Map/IlluminateBase/Dispatcher.php)
+app['translator'] | [Illuminate\Translation\Translator](https://github.com/laravel/framework/blob/5.7/src/Illuminate/Translation/Translator.php)  | [LaravelFly\Map\Illuminate\Translation\Translator](https://github.com/scil/LaravelFly/blob/master/src/LaravelFly/Map/Illuminate/Translation/Translator.php)
 
  
 # WORKER OBJECT
