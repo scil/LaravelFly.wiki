@@ -19,6 +19,9 @@
   * [WORKER SERVICE / WORKER OBJECT](https://github.com/scil/LaravelFly/wiki/WORKER-SERVICE-and-WORKER-OBJECT) 
 - Dev about Mode Map
   * [Safety Checklist](https://github.com/scil/LaravelFly/wiki/Mode-Map-Safety-Checklist)
+       * [Stale Reference](https://github.com/scil/LaravelFly/wiki/Mode-Map-Stale-Reference)
+       * [Base Items](https://github.com/scil/LaravelFly/wiki/Mode-Map-Base-Items)
+       * [None-Base Items](https://github.com/scil/LaravelFly/wiki/Mode-Map-None-Base-Items)
 - Dev about Mode Backup
   * [Safety Checklist](https://github.com/scil/LaravelFly/wiki/Mode-Simple-Safety-Checklist)
   * [Worker Flow](https://github.com/scil/LaravelFly/wiki/Worker-Flow)
