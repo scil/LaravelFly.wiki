@@ -37,7 +37,7 @@ hash | 🔧 | clone | √ | |
 log | √  |  | √ | |  
 view.finder | √  |  Dict   | √ | addNamespace offen called by loadViewsFrom of ServiceProviders such as PaginationServiceProvider.|  
 translator | 🖏  |  Dict.**fallback** should keep same.  | √ | |  LARAVELFLY_SERVICES['translator']
-translation.loader | 🖏  |  Dict. **path** should keep same.  | √ | |  LARAVELFLY_SERVICES['translator']
+translation.loader | 🖏  |  Dict. <br>1. **path** should keep same. <br>2. **jsonPaths**. same key should always be found in the same file, this consistent requirement is like LARAVELFLY_SERVICES['view.finder'].| √ | if (!\in_array($path, $this->jsonPaths, true)) |  LARAVELFLY_SERVICES['translator']
 
 ***
 
