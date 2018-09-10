@@ -1,0 +1,15 @@
+
+
+Objects here can boot on worker.If you boot some of them before any requests, this table is useful.
+
+item   | Data Pollution  |  note | Memory Leak| note| config
+------------ | ------------ | ------------- | ------------- | ------------- | ------------- 
+auth  | 🖏| Dict, **customCreators** with same name should keep same | √ | | 
+GateContract::class | √ | Dict| √ | afterCallbacks and beforeCallbacks can append |
+cookie(CookieJar) | 🔧  |  Dict. | √ | |  LARAVELFLY_SERVICES['cookie']
+Pagination | 🖏  |  **static props like currentPathResolver, ...** in Pagination\AbstractPaginator should keep same. | √ | | 
+hash | 🔧 | clone | √ | |  
+log | √  |  | √ | |  
+view.finder | √  |  Dict   | √ | addNamespace offen called by loadViewsFrom of ServiceProviders such as PaginationServiceProvider.|  
+translator | 🖏  |  Dict. **fallback** should keep same.  | √ | |  LARAVELFLY_SERVICES['translator']
+translation.loader | 🖏  |  Dict. <br>1. **path** should keep same. <br>2. **jsonPaths**. same key should always be found in the same file, this consistent requirement is like LARAVELFLY_SERVICES['view.finder'].| √ | if (!\in_array($path, $this->jsonPaths, true)) |  LARAVELFLY_SERVICES['translator']
