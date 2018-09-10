@@ -36,6 +36,8 @@ Pagination | 🖏  |  **static props like currentPathResolver, ...** in Paginati
 hash | 🔧 | clone | √ | |  
 log | √  |  | √ | |  
 view.finder | √  |  Dict   | √ | addNamespace offen called by loadViewsFrom of ServiceProviders such as PaginationServiceProvider.|  
+translator | 🖏  |  Dict.**fallback** should keep same.  | √ | |  LARAVELFLY_SERVICES['translator']
+translation.loader | 🖏  |  Dict. **path** should keep same.  | √ | |  LARAVELFLY_SERVICES['translator']
 
 ***
 
