@@ -94,7 +94,8 @@ public function test(Request $req)
     3. In Mode Map, If you use [Laravel Macros](https://tighten.co/blog/the-magic-of-laravel-macros), an object's [Macros](https://tighten.co/blog/the-magic-of-laravel-macros/) with same name should always be same if the object is made on worker, like addGlobalScope.
 
 5. Localization. The same key for a lang should always be found in the same file.  
-Give __('hello',[],'fr'), if 'hello' is found in 'lang-1/fr.json' in a request, found in 'lang-2/fr.json' in another request, LaravelFly should not be used, some changed should be made in `src/LaravelFly/Map/Illuminate/Translation`.
+Give __('hello',[],'fr'), if 'hello' is found in 'lang-1/fr.json' in a request, found in 'lang-2/fr.json' in another request, LaravelFly should not be used, some changed should be made in `src/LaravelFly/Map/Illuminate/Translation`.  
+This consistency is important for the cache `$loaded` in `app('translator')`.
 
 ## 2. Coroutine Rules
 
