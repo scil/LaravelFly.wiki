@@ -1,4 +1,4 @@
-speed up third-party service providers?
+
 
 - [ ] put `Third_Party/ServiceProvider::class => [],` in 'providers_on_worker' in config/laravelfly.php
 - [ ] find out singleton services in that service provider, and decide to make the services to be CLONE SERVICE or WORKER SERVICE.
