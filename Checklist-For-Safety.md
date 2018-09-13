@@ -28,6 +28,7 @@ something needs to restore if it changed in a request
 
 # if you use coroutine
 
+- [ ] `const LARAVELFLY_COROUTINE = true;` in fly.conf.php
 - [ ] do not use $_GET or $_POST
 - [ ] $_SERVER can only be used to fetch server info, not client info
 - [ ] do not use `ini_set()`
