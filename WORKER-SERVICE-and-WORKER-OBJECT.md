@@ -18,7 +18,7 @@ If you use coroutine in your code, it must be also a COROUTINE-FRIENDLY SERVICE.
 
 2. if it has ref attibutes, like app['events'] has an attribubte `container`, the container must be also A COROUTINE-FRIENDLY SERVICE
 
-# refactor
+# Refactor
 
 There are two Traits `LaravelFly\Map\Util\Dict` and `LaravelFly\Map\Util\StaticDic` used by LaravelFly to make a service to be a WORKER SERVICE or COROUTINE-FRIENDLY SERVICE.  The first trait handles non-static vars, while the second static vars.
 
@@ -41,6 +41,8 @@ app() | [Illuminate/Foundation/Application.php](https://github.com/laravel/frame
 
 refactor can work on any other objects like a WORKER SERVICE.
 
+object| official | refactor
+----|----|-----
 Facade | [Illuminate/Support/Facades/Facade](https://github.com/laravel/framework/blob/5.7/src/Illuminate/Support/Facades/Facade.php) | [LaravelFly-fly-files/src/Facade.php](https://github.com/scil/LaravelFly-fly-files/blob/master/src/Facade.php)
 
 
