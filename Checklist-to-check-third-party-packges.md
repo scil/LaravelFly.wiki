@@ -19,7 +19,7 @@ something needs to restore if it changed in a request
 
 - [ ] restore php ini if `ini_set()` is used in a request
 - [ ] a constant should restore if it is changed in a requests.
-- [ ] static props of any [WORKER SERVICE or WORKER OBJECT](https://github.com/scil/LaravelFly/wiki/WORKER-SERVICE-and-WORKER-OBJECT) should keep same.
+- [ ] restore needed for static props of any [WORKER SERVICE or WORKER OBJECT](https://github.com/scil/LaravelFly/wiki/WORKER-SERVICE-and-WORKER-OBJECT) if changes take place.
 
 # if you use coroutine like coroutine mysql client or go()
 
@@ -51,6 +51,7 @@ by default, a third-party service provider would be treated as an across ps, reg
 
 ### WORKER SERVICE
 
+- [ ] ensure the service can be WORKER SERVICE, read [WORKER SERVICE and WORKER OBJECT](https://github.com/scil/LaravelFly/wiki/WORKER-SERVICE-and-WORKER-OBJECT). If refactor by extending 3rd party service provider, replace third-party service provider with new service provider.
 - [ ] put `Third_Party/ServiceProvider::class => [ 'service_name' => true, ],`
 
 ### CLONE SERVICE or WORKER SERVICE/OBJECT
