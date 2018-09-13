@@ -45,7 +45,7 @@ by default, a third-party service provider would be treated as an across ps, reg
 
 ## to be worker service providers for speed
 
-[checklist for speed](https://github.com/scil/LaravelFly/wiki/Checklist-for-speed)
+Like to a service provider registered and booted before any request, see [checklist for speed](https://github.com/scil/LaravelFly/wiki/Checklist-for-speed)
 
 # Other
 
