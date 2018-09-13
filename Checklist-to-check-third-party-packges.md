@@ -10,8 +10,8 @@
 
 # non-allowed functions in some cases
 
-- [ ] for Laravel response, ~~flush()/ob_flush()/ob_end_flush()/ob_implicit_flush()~~ , only use Laravel API
-- [ ] When including php code files which are not about class/interface/trait/function, ~~include_once/require_once~~, see [include_once/require_once](To include the files about class/interface/trait/function)
+- [ ] ~~flush()/ob_flush()/ob_end_flush()/ob_implicit_flush()~~ for Laravel response, only use Laravel API
+- [ ] ~~include_once/require_once~~ when including php code files which are not about class/interface/trait/function, see [include_once/require_once](To include the files about class/interface/trait/function)
 
 # if you do not use coroutine
 
@@ -47,6 +47,7 @@ by default, a third-party service provider would be treated as an across ps, reg
 ### CLONE SERVICE 
 
 - [ ] put `Third_Party/ServiceProvider::class => [ 'service_name' => 'clone', ],`
+- [ ] If other singleton services has ref to this service, update the ref in `update_on_request` in config/laravelfly.php
 
 ### WORKER SERVICE
 
