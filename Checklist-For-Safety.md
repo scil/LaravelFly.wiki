@@ -21,6 +21,7 @@
 
 something needs to restore if it changed in a request
 
+- [ ] `const LARAVELFLY_COROUTINE = false;` in fly.conf.php
 - [ ] restore php ini if `ini_set()` is used in a request
 - [ ] a constant should restore if it is changed in a requests.
 - [ ] restore needed for static props of any [WORKER SERVICE or WORKER OBJECT](https://github.com/scil/LaravelFly/wiki/WORKER-SERVICE-and-WORKER-OBJECT) if changes take place.
