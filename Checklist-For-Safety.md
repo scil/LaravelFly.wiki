@@ -21,7 +21,7 @@ something needs to restore if it changed in a request
 - [ ] a constant should restore if it is changed in a requests.
 - [ ] restore needed for static props of any [WORKER SERVICE or WORKER OBJECT](https://github.com/scil/LaravelFly/wiki/WORKER-SERVICE-and-WORKER-OBJECT) if changes take place.
 
-# if you use coroutine like coroutine mysql client or go()
+# if you use coroutine
 
 - [ ] ~~$_GET/$_POST~~
 - [ ] ~~$_SERVER~~ can only be used to fetch server info, not client info
