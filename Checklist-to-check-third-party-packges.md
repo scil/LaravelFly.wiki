@@ -29,11 +29,33 @@ something needs to restore if it changed in a request
 - [ ] constants should keep same in all requests.
 - [ ] static props of any [WORKER SERVICE or WORKER OBJECT](https://github.com/scil/LaravelFly/wiki/WORKER-SERVICE-and-WORKER-OBJECT) should keep same.
 
-# for across service providers
+# third-party service providers
+
+## for across service providers
 
 by default, a third-party service provider would be treated as an across ps, registered on worker and booted in each request.
 
-- [ ] 
+- [ ] if your routes defined in web.php or api.php use third-party service, ensure `App\Providers\RouteServiceProvider::class => 'across', `  in 'providers_on_worker' in config/laravelfly.php.
+- [ ] ensure `App\Providers\EventServiceProvider::class => 'across',` if this service provider uses third-party service in method `boot()`. set 'request' instead of 'across` if method `register()` uses third-party service.
+- [ ] same rules for other providers like `AuthServiceProvider` , `AppServiceProvider` and so on.
+
+## to be worker service providers for speed
+
+- [ ] put `Third_Party/ServiceProvider::class => [],` in 'providers_on_worker' in config/laravelfly.php
+- [ ] find out singleton services in that service provider, and decide to make the services to be CLONE SERVICE or WORKER SERVICE.
+
+### CLONE SERVICE 
+
+- [ ] put `Third_Party/ServiceProvider::class => [ 'service_name' => 'clone', ],`
+
+### WORKER SERVICE
+
+- [ ] put `Third_Party/ServiceProvider::class => [ 'service_name' => true, ],`
+
+### CLONE SERVICE or WORKER SERVICE/OBJECT
+
+- [ ] If it has ref to other CLONE SERVICEs like app('routes'), update the ref in `update_on_request` in config/laravelfly.php
+- [ ] If it has ref to app('request'), update the ref in `update_on_request` in config/laravelfly.php
 
 
 
