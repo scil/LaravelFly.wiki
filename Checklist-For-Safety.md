@@ -28,9 +28,9 @@ something needs to restore if it changed in a request
 
 # if you use coroutine
 
-- [ ] ~~$_GET/$_POST~~
-- [ ] ~~$_SERVER~~ can only be used to fetch server info, not client info
-- [ ] ~~`ini_set()`~~
+- [ ] do not use $_GET or $_POST
+- [ ] $_SERVER can only be used to fetch server info, not client info
+- [ ] do not use `ini_set()`
 - [ ] constants should keep same in all requests.
 - [ ] static props of any [WORKER SERVICE or WORKER OBJECT](https://github.com/scil/LaravelFly/wiki/WORKER-SERVICE-and-WORKER-OBJECT) should keep same.
 
