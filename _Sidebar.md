@@ -7,7 +7,7 @@
 - Coding Guideline
   * [Requirement](https://github.com/scil/LaravelFly/wiki/Coding-Requirement)
   * [Best Practice](https://github.com/scil/LaravelFly/wiki/Best-Practice)
-  * [Refactor Checklist](https://github.com/scil/LaravelFly/wiki/Refactor-Checklist)
+  * [Checklist](https://github.com/scil/LaravelFly/wiki/Checklist)
 - New API
   * [get server](https://github.com/scil/LaravelFly/wiki/get-server)
   * [share vars between worker process](https://github.com/scil/LaravelFly/wiki/share) 
