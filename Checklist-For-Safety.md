@@ -1,3 +1,7 @@
+- [ ] size of `GET` request's header is smaller than `8KB`, restricted by `Swoole`, the big `Cookie` will lead to parse `$_COOKIE` fail.
+- [ ] 
+
+
 # non-allowed functions
 
 - [ ] ~~exit()~~
@@ -29,7 +33,7 @@ something needs to restore if it changed in a request
 - [ ] constants should keep same in all requests.
 - [ ] static props of any [WORKER SERVICE or WORKER OBJECT](https://github.com/scil/LaravelFly/wiki/WORKER-SERVICE-and-WORKER-OBJECT) should keep same.
 
-# third-party service providers
+# third-party or you own service providers
 
 ## for across service providers
 
