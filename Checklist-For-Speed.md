@@ -7,6 +7,7 @@
 
 - [ ] put `Third_Party/ServiceProvider::class => [ 'service_name' => 'clone', ],`
 - [ ] If other singleton services has ref to this service, update the ref in `update_on_request` in config/laravelfly.php
+- [ ] If its Facade alias maybe used before any requests, put it in 'clean_Facade_on_work' in config/laravelfly.php
 
 # WORKER SERVICE
 
