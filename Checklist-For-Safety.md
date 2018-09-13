@@ -46,3 +46,7 @@ by default, a third-party service provider would be treated as an across ps, reg
 ## to be worker service providers for speed
 
 [checklist for speed](https://github.com/scil/LaravelFly/wiki/Checklist-for-speed)
+
+# Other
+
+- [ ] Ref in controllers must be WORKER SERVICE. see [controller and Stale Reference](https://github.com/scil/LaravelFly/wiki/Coding-Requirement#3-controller-and-stale-reference)
