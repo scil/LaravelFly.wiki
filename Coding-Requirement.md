@@ -65,7 +65,7 @@ public function test(Request $req)
 
 2. constants should keep same in all requests. 
 
-3. Super global vars like $_GET, $_POST should not be used.
+3. Super global vars like $_GET, $_POST should not be used if coroutine is used in your code.
 
 4. static props should keep consistent.
 
