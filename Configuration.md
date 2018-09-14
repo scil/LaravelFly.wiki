@@ -53,7 +53,7 @@ This line avoids error `Call to undefined function tinker()`  when you use php-f
     PDO::ATTR_PERSISTENT => true,
 ],
 ```
-* In Mode Map, MySql coroutine can be used. Add 'coroutine' => true, to config/database. This feature is still under dev.
+* In Mode Map, MySql coroutine can be used. Ensure `const LARAVELFLY_COROUTINE = true;` in fly.conf.php, then add 'coroutine' => true, to config/database. This feature is still under dev.
 ```
 'mysql' => [
     'driver' => 'mysql',
