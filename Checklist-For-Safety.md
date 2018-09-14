@@ -7,6 +7,7 @@
 
 - [ ] ~~header()~~ , use Laravel API: $response->header
 - [ ] ~~setcookie()~~, use Laravel API: $response->cookie
+- [ ] ~~session_start/session_create_id~~ ... , so Symfony\Component\HttpFoundation\Session\Storage\NativeSessionStorage is not allowed. use Laravel API.
 - [ ] ~~http_response_code()~~, use Laravel API like setStatusCode(404); or abort(404);
 
 
