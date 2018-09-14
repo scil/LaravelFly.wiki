@@ -21,7 +21,7 @@
 something needs to restore if it changed in a request
 
 - [ ] `const LARAVELFLY_COROUTINE = false;` in fly.conf.php
-- [ ] restore php ini if `ini_set()` is used in a request
+- [ ] restore needed if `ini_set()` or `setlocale()` is used in a request
 - [ ] a constant should restore if it is changed in a requests.
 - [ ] restore needed for static props of any [WORKER SERVICE or WORKER OBJECT](https://github.com/scil/LaravelFly/wiki/WORKER-SERVICE-and-WORKER-OBJECT) if changes take place.
 
@@ -30,7 +30,7 @@ something needs to restore if it changed in a request
 - [ ] `const LARAVELFLY_COROUTINE = true;` in fly.conf.php
 - [ ] do not use $_GET or $_POST
 - [ ] $_SERVER can only be used to fetch server info, not client info
-- [ ] `ini_set()` can be only used on worker (before any requests), not in any requests.
+- [ ] `ini_set()`, `setlocale()` can be only used on worker (before any requests), not in any requests.
 - [ ] constants should keep same in all requests.
 - [ ] static props of any [WORKER SERVICE or WORKER OBJECT](https://github.com/scil/LaravelFly/wiki/WORKER-SERVICE-and-WORKER-OBJECT) should keep same.
 
