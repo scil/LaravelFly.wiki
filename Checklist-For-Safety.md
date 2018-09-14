@@ -19,18 +19,24 @@
 # If you do not use coroutine
 
 - [ ] `const LARAVELFLY_COROUTINE = false;` in fly.conf.php
-- [ ] constants should keep same in all requests.
-- [ ] restore maybe needed if `ini_set()`, `setlocale()`, `set_include_path()`, `set_exception_handler()` or `set_error_handler()` is used in a request. Restore is not always necessary, for example [mcamara/laravel-localization](https://github.com/mcamara/laravel-localization) run `setlocale(LC_TIME, $regional . $suffix);` in each request and do not need restore.
 
+- [ ] restore maybe needed if `ini_set()`, `setlocale()`, `set_include_path()`, `set_exception_handler()` or `set_error_handler()` is used in a request.   Restore is not always necessary, for example [mcamara/laravel-localization](https://github.com/mcamara/laravel-localization) run `setlocale(LC_TIME, $regional . $suffix);` in each request and do not need restore.
+
+- [ ] constants should keep same in all requests.
 
 # If you use coroutine
 
 - [ ] `const LARAVELFLY_COROUTINE = true;` in fly.conf.php
+
 - [ ] do not use $_GET or $_POST
+
 - [ ] $_SERVER can only be used to fetch server info, not client info
+
 - [ ] `ini_set()`, `setlocale()`, `set_include_path()`, `set_exception_handler()` and `set_error_handler()` can be only used on worker (before any requests), not in any requests.
+
 - [ ] constants should keep same in all requests.
-- [ ] static props of any [WORKER SERVICE or WORKER OBJECT](https://github.com/scil/LaravelFly/wiki/WORKER-SERVICE-and-WORKER-OBJECT) should keep same.
+
+
 
 # Third-party or you own service providers
 
