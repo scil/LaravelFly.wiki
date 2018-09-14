@@ -16,7 +16,7 @@
 - [ ] ~~flush()/ob_flush()/ob_end_flush()/ob_implicit_flush()~~ for Laravel response, only use Laravel API
 - [ ] ~~include_once/require_once~~ when including php code files which are not about class/interface/trait/function, see [include_once/require_once](To include the files about class/interface/trait/function)
 
-# if you do not use coroutine
+# If you do not use coroutine
 
 something needs to restore if it changed in a request
 
@@ -25,7 +25,7 @@ something needs to restore if it changed in a request
 - [ ] a constant should restore if it is changed in a requests.
 - [ ] restore needed for static props of any [WORKER SERVICE or WORKER OBJECT](https://github.com/scil/LaravelFly/wiki/WORKER-SERVICE-and-WORKER-OBJECT) if changes take place.
 
-# if you use coroutine
+# If you use coroutine
 
 - [ ] `const LARAVELFLY_COROUTINE = true;` in fly.conf.php
 - [ ] do not use $_GET or $_POST
@@ -34,9 +34,9 @@ something needs to restore if it changed in a request
 - [ ] constants should keep same in all requests.
 - [ ] static props of any [WORKER SERVICE or WORKER OBJECT](https://github.com/scil/LaravelFly/wiki/WORKER-SERVICE-and-WORKER-OBJECT) should keep same.
 
-# third-party or you own service providers
+# Third-party or you own service providers
 
-## for across service providers
+## Across service providers
 
 by default, a third-party service provider would be treated as an across ps, registered on worker and booted in each request.
 
@@ -44,9 +44,9 @@ by default, a third-party service provider would be treated as an across ps, reg
 - [ ] ensure `App\Providers\EventServiceProvider::class => 'across',` if this service provider uses third-party service in method `boot()`. set 'request' instead of 'across` if method `register()` uses third-party service.
 - [ ] same rules for other providers like `AuthServiceProvider` , `AppServiceProvider` and so on.
 
-## to be worker service providers for speed
+## Make worker service providers for speed?
 
-Like to a service provider registered and booted before any request, see [checklist for speed](https://github.com/scil/LaravelFly/wiki/Checklist-for-speed)
+Like a service provider to be registered and booted before any request? see [checklist for speed](https://github.com/scil/LaravelFly/wiki/Checklist-for-speed)
 
 # Other
 
