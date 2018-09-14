@@ -30,7 +30,7 @@ something needs to restore if it changed in a request
 - [ ] `const LARAVELFLY_COROUTINE = true;` in fly.conf.php
 - [ ] do not use $_GET or $_POST
 - [ ] $_SERVER can only be used to fetch server info, not client info
-- [ ] do not use `ini_set()`
+- [ ] `ini_set()` can be only used on worker (before any requests), not in any requests.
 - [ ] constants should keep same in all requests.
 - [ ] static props of any [WORKER SERVICE or WORKER OBJECT](https://github.com/scil/LaravelFly/wiki/WORKER-SERVICE-and-WORKER-OBJECT) should keep same.
 
