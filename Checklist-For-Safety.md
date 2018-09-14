@@ -16,13 +16,16 @@
 - [ ] ~~flush()/ob_flush()/ob_end_flush()/ob_implicit_flush()~~ for Laravel response, only use Laravel API
 - [ ] ~~include_once/require_once~~ when including php code files which are not about class/interface/trait/function, see [include_once/require_once](To include the files about class/interface/trait/function)
 
+# Constants
+
+- [ ] constants should keep same in all requests.
+
 # If you do not use coroutine
 
 - [ ] `const LARAVELFLY_COROUTINE = false;` in fly.conf.php
 
 - [ ] restore maybe needed if `ini_set()`, `setlocale()`, `set_include_path()`, `set_exception_handler()` or `set_error_handler()` is used in a request.   Restore is not always necessary, for example [mcamara/laravel-localization](https://github.com/mcamara/laravel-localization) run `setlocale(LC_TIME, $regional . $suffix);` in each request and do not need restore.
 
-- [ ] constants should keep same in all requests.
 
 # If you use coroutine
 
@@ -33,9 +36,6 @@
 - [ ] $_SERVER can only be used to fetch server info, not client info
 
 - [ ] `ini_set()`, `setlocale()`, `set_include_path()`, `set_exception_handler()` and `set_error_handler()` can be only used on worker (before any requests), not in any requests.
-
-- [ ] constants should keep same in all requests.
-
 
 
 # Third-party or you own service providers
