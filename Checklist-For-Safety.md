@@ -21,7 +21,7 @@
 - [ ] `const LARAVELFLY_COROUTINE = false;` in fly.conf.php
 - [ ] constants should keep same in all requests.
 - [ ] restore maybe needed if `ini_set()`, `setlocale()`, `set_include_path()`, `set_exception_handler()` or `set_error_handler()` is used in a request. Restore is not always necessary, for example [mcamara/laravel-localization](https://github.com/mcamara/laravel-localization) run `setlocale(LC_TIME, $regional . $suffix);` in each request and do not need restore.
-- [ ] restore maybe needed for static props of any [WORKER SERVICE or WORKER OBJECT](https://github.com/scil/LaravelFly/wiki/WORKER-SERVICE-and-WORKER-OBJECT) if changes take place.
+
 
 # If you use coroutine
 
