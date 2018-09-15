@@ -9,6 +9,7 @@
   * [Best Practice](https://github.com/scil/LaravelFly/wiki/Best-Practice)
   * [Checklist For Safety](https://github.com/scil/LaravelFly/wiki/Checklist-For-Safety)
   * [Checklist For Speed](https://github.com/scil/LaravelFly/wiki/Checklist-For-Speed)
+  * [Examples](https://github.com/scil/LaravelFly/wiki/Examples)
 - New API
   * [get server](https://github.com/scil/LaravelFly/wiki/get-server)
   * [share vars between worker process](https://github.com/scil/LaravelFly/wiki/share) 
