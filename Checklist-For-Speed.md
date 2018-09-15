@@ -15,13 +15,15 @@
 
 - [ ] There is no ref to this service in your controllers, see [controller and stale reference](https://github.com/scil/LaravelFly/wiki/Coding-Requirement#3-controller-and-stale-reference).
 
-
+- [ ] [more](#clone-service-or-worker-serviceobject)
 
 # WORKER SERVICE
 
 - [ ] ensure the service can be WORKER SERVICE, read [WORKER SERVICE and WORKER OBJECT](https://github.com/scil/LaravelFly/wiki/WORKER-SERVICE-and-WORKER-OBJECT). If refactor by extending 3rd party service provider, replace third-party service provider with new service provider.
 
 - [ ] put `Third_Party/ServiceProvider::class => [ 'service_name' => true, ],`
+
+- [ ] [more](#clone-service-or-worker-serviceobject)
 
 # CLONE SERVICE or WORKER SERVICE/OBJECT
 
