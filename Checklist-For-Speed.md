@@ -17,23 +17,31 @@
 
 - [ ] [more](#clone-service-or-worker-serviceobject)
 
-# WORKER SERVICE
+# WORKER SERVICE 
+
+## A. no coroutine
 
 - [ ] ensure the service can be WORKER SERVICE, read [WORKER SERVICE and WORKER OBJECT](https://github.com/scil/LaravelFly/wiki/WORKER-SERVICE-and-WORKER-OBJECT). If refactor by extending 3rd party service provider, replace third-party service provider with new service provider.
+  - [ ] singleton
+  - [ ] its vars should restore if a change made in a request and harm the next request.
+  - [ ] If it has ref attibutes, like app['events'] has an attribubte `container`, the attribute container must be also A WORKER SERVICE.
 
 - [ ] put `Third_Party/ServiceProvider::class => [ 'service_name' => true, ],`
 
 - [ ] [more](#clone-service-or-worker-serviceobject)
 
-# WORKER SERVICE and using coroutine
+## B. using coroutine
 
 - [ ] `const LARAVELFLY_COROUTINE = true;` in fly.conf.php
 
-- [ ] static props of each WORKER SERVICE/OBJECT should keep consistent. Refactor not made for flowing static props of laravel offical services, so enure they are always same:
+- [ ] its props will not change in any requests. For associate array type, changed are allowed if there is no harm.
+
+- [ ] static props of each WORKER SERVICE/OBJECT should keep consistent. Refactor not made for following static props of laravel offical services, so enure they are always same:
   - [ ] Illuminate\Pagination\Paginator:: currentPathResolver,currentPageResolver,viewFactoryResolver,defaultView,defaultSimpleView
   - [ ] Illuminate\Database\Eloquent\Model::globalScopes ( [Global Scopes](https://laravel.com/docs/5.6/eloquent#global-scopes) ) is an associated array, its values on the same key should always be same.
   - [ ] If you use [Laravel Macros](https://tighten.co/blog/the-magic-of-laravel-macros), an object's [Macros](https://tighten.co/blog/the-magic-of-laravel-macros/) with same name should always be same if the object is made on worker, like addGlobalScope.
 
+- [ ] if it has ref attibutes, like app['events'] has an attribubte `container`, the container must be also A COROUTINE-FRIENDLY SERVICE
 
 # CLONE SERVICE or WORKER SERVICE/OBJECT
 
