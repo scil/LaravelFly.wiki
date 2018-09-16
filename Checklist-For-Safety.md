@@ -39,7 +39,11 @@ grep  -H -n -r -E "\binclude_once\(|\brequire_once\("  $package_dir
 
 - [ ] constants should keep same in all requests.
 
-# If you do not use coroutine
+# Coroutine
+
+- [ ] decide whether to use coroutine
+
+## A. no coroutine
 
 - [ ] `const LARAVELFLY_COROUTINE = false;` in fly.conf.php
 
@@ -51,7 +55,7 @@ grep  -H -n -r -E "\bini_set\(|\bsetlocale\(|\bset_include_path\(|\bset_exceptio
 
 ```
 
-# If you use coroutine
+## B. using coroutine
 
 - [ ] `const LARAVELFLY_COROUTINE = true;` in fly.conf.php
 
