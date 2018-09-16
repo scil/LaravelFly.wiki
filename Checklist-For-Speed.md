@@ -32,8 +32,6 @@
 
 ## B. using coroutine
 
-- [ ] `const LARAVELFLY_COROUTINE = true;` in fly.conf.php
-
 - [ ] its props will not change in any requests. For associate array type, changed are allowed if there is no harm.
 
 - [ ] static props of each WORKER SERVICE/OBJECT should keep consistent. Refactor not made for following static props of laravel offical services, so enure they are always same:
@@ -42,6 +40,10 @@
   - [ ] If you use [Laravel Macros](https://tighten.co/blog/the-magic-of-laravel-macros), an object's [Macros](https://tighten.co/blog/the-magic-of-laravel-macros/) with same name should always be same if the object is made on worker, like addGlobalScope.
 
 - [ ] if it has ref attibutes, like app['events'] has an attribubte `container`, the container must be also A COROUTINE-FRIENDLY SERVICE
+
+- [ ] put `Third_Party/ServiceProvider::class => [ 'service_name' => true, ],`
+
+- [ ] [more](#clone-service-or-worker-serviceobject)
 
 # CLONE SERVICE or WORKER SERVICE/OBJECT
 
