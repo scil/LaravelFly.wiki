@@ -59,7 +59,7 @@ public function test(Request $req)
 
 # Requirement by LaravelFly
 
-## 1. Consistency Requirements
+## 1.1 Consistency Requirements 
 
 1. php configuration should keep same in any requests. Any changes of php configuration must be made before any requests (that is, made on worker ).
 
@@ -67,11 +67,16 @@ public function test(Request $req)
 
 3. Super global vars like $_GET, $_POST should not be used if coroutine is used in your code.
 
-4. static props should keep consistent.
+4. Localization. The same key for a lang should always be found in the same file.  
+Give __('hello',[],'fr'), if 'hello' is found in 'lang-1/fr.json' in a request, found in 'lang-2/fr.json' in another request, LaravelFly should not be used, some changed should be made in `src/LaravelFly/Map/Illuminate/Translation` and then the cache `$loaded` in `app('translator')` would be not so much useful.
 
-    1. Illuminate\Pagination\Paginator: **currentPathResolver,currentPageResolver,viewFactoryResolver,defaultView,defaultSimpleView** .
+## 1.2 Consistency Requirements about static props
+
+static props should keep consistent.
+
+1. Illuminate\Pagination\Paginator: **currentPathResolver,currentPageResolver,viewFactoryResolver,defaultView,defaultSimpleView** .
     
-    2. Illuminate\Database\Eloquent\Model: **globalScopes** ( [Global Scopes](https://laravel.com/docs/5.6/eloquent#global-scopes) ) is an associated array, its values on the same key should always be same. For example, follwing code should not coexist in a project, because global scope 'age' means different closure.They should be merged into single closure.  
+2. Illuminate\Database\Eloquent\Model: **globalScopes** ( [Global Scopes](https://laravel.com/docs/5.6/eloquent#global-scopes) ) is an associated array, its values on the same key should always be same. For example, follwing code should not coexist in a project, because global scope 'age' means different closure.They should be merged into single closure.  
     ```
     static::addGlobalScope('age', function (Builder $builder) {
             $builder->where('age', '>', 200);
@@ -91,10 +96,8 @@ public function test(Request $req)
     });
     ```
 
-    3. In Mode Map, If you use [Laravel Macros](https://tighten.co/blog/the-magic-of-laravel-macros), an object's [Macros](https://tighten.co/blog/the-magic-of-laravel-macros/) with same name should always be same if the object is made on worker, like addGlobalScope.
+3. If you use [Laravel Macros](https://tighten.co/blog/the-magic-of-laravel-macros), an object's [Macros](https://tighten.co/blog/the-magic-of-laravel-macros/) with same name should always be same if the object is made on worker, like addGlobalScope.
 
-5. Localization. The same key for a lang should always be found in the same file.  
-Give __('hello',[],'fr'), if 'hello' is found in 'lang-1/fr.json' in a request, found in 'lang-2/fr.json' in another request, LaravelFly should not be used, some changed should be made in `src/LaravelFly/Map/Illuminate/Translation` and then the cache `$loaded` in `app('translator')` would be not so much useful.
 
 ## 2. Coroutine Coding Rules
 
