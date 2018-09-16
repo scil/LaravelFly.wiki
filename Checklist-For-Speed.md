@@ -1,8 +1,9 @@
 
 
 - [ ] put `Third_Party/ServiceProvider::class => [],` in 'providers_on_worker' in config/laravelfly.php
+- [ ] find out middlewares in that service provider, and you can put them into 'singleton_route_middlewares' or `'singleton_middlewares' if these middlewares are like WORKER SERVICE.
 - [ ] find out singleton services in that service provider, and decide to make the services to be CLONE SERVICE or WORKER SERVICE (former is simpler but requires more care when using the service).
-- [ ] find out route middlewares in that service provider, and you can put them into 'singleton_route_middlewares' if these middlewares are like WORKER SERVICE.
+
 
 # CLONE SERVICE 
 
