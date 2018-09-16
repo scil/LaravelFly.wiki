@@ -49,7 +49,7 @@
   - [ ] Illuminate\Database\Eloquent\Model::globalScopes ( [Global Scopes](https://laravel.com/docs/5.6/eloquent#global-scopes) ) is an associated array, its values on the same key should always be same.
   - [ ] If you use [Laravel Macros](https://tighten.co/blog/the-magic-of-laravel-macros), an object's [Macros](https://tighten.co/blog/the-magic-of-laravel-macros/) with same name should always be same if the object is made on worker, like addGlobalScope.
 
-- [ ] If it has ref to other CLONE SERVICEs like app('routes'), update the ref in `update_on_request` in config/laravelfly.php
+- [ ] If it has ref to other CLONE SERVICEs like app('url'), update the ref in `update_on_request` in config/laravelfly.php. By default, LaravelFly would output CLONE SERVICEs to console.
 
 - [ ] If the service has an ref to app('request'), like ([mcamara/laravel-localization](https://github.com/mcamara/laravel-localization/blob/master/src/Mcamara/LaravelLocalization/LaravelLocalization.php#L50) it should be updated like this
 ```
