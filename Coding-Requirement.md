@@ -96,7 +96,7 @@ public function test(Request $req)
 5. Localization. The same key for a lang should always be found in the same file.  
 Give __('hello',[],'fr'), if 'hello' is found in 'lang-1/fr.json' in a request, found in 'lang-2/fr.json' in another request, LaravelFly should not be used, some changed should be made in `src/LaravelFly/Map/Illuminate/Translation` and then the cache `$loaded` in `app('translator')` would be not so much useful.
 
-## 2. Coroutine Rules
+## 2. Coroutine Coding Rules
 
 Mode Map uses coroutine, so different requests can be handled by server concurrently. Suppose the server is handling a request, meet `co::sleep(3)` , then it goes to handle another request, later go back to the first request.
 
