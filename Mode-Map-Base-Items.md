@@ -10,8 +10,8 @@ routes |  🔧 |  clone👀  | √ | props are associate arrays.|  LARAVELFLY_SE
 url(UrlGenerator) | 🖏  |  🕅; clone👀 [1],closure props 'sessionResolver','keyResolver', 'formatHostUsing','formatPathUsing' are not cloned but harmless. | √ | | 
 redirect(Redirector) | 🖏 |  🕅 | | | 
 Facade | √  |  Dict   | | | 
-config | 🔧  |  Dict | 🔧 | Methods set/push/prepend. | LARAVELFLY_SERVICES['config']
-PHP Config | 🖏  | should not changed in any requests | NA |  | 
+config | √  |  Dict | √ | Methods set/push/prepend. |  
+PHP Config | 🖏  | should not changed in any requests when LARAVELFLY_COROUTINE | NA |  | 
  
 
 ***
