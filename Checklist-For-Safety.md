@@ -73,9 +73,9 @@ grep  -H -n -r -E "\bini_set\(|\bsetlocale\(|\bset_include_path\(|\bset_exceptio
 
 by default, a third-party service provider would be treated as an across ps, registered on worker and booted in each request.
 
-- [ ] if your routes defined in web.php or api.php use third-party service, ensure `App\Providers\RouteServiceProvider::class => 'across', `  in 'providers_on_worker' in config/laravelfly.php.
-- [ ] ensure `App\Providers\EventServiceProvider::class => 'across',` if this service provider uses third-party service in method `boot()`. set 'request' instead of 'across` if method `register()` uses third-party service.
-- [ ] same rules for other providers like `AuthServiceProvider` , `AppServiceProvider` and so on.
+- [ ] Ensure `App\Providers\RouteServiceProvider::class => 'across', `  in 'providers_on_worker' in config/laravelfly.php if your routes defined in web.php or api.php use third-party service.
+- [ ] Ensure `App\Providers\EventServiceProvider::class => 'across',` if this service provider uses third-party service in method `boot()`. set 'request' instead of 'across` if method `register()` uses third-party service.
+- [ ] Same rules for other providers like `AuthServiceProvider` , `AppServiceProvider` and so on.
 
 ## Make worker service providers for speed?
 
