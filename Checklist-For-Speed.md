@@ -11,7 +11,7 @@
 
 - [ ] If other CLONE SERVICEs or WORKER SERVVCEs have ref to this service, update the ref in `update_on_request` in config/laravelfly.php. 
 
-  * By default, amoung Laravel offical services, only app('url') is cloned. If you CLONE SERVICE has an ref to app('url'), you have to update it.
+  - [ ] By default, amoung Laravel offical services, only app('url') is cloned. If you CLONE SERVICE has an ref to app('url'), you have to update it.
 
 - [ ] There is no ref to this service in your controllers, see [controller and stale reference](https://github.com/scil/LaravelFly/wiki/Coding-Requirement#3-controller-and-stale-reference).
 
@@ -34,10 +34,7 @@
 
 - [ ] its props will not change in any requests. For associate array type, changed are allowed if there is no harm.
 
-- [ ] static props of each WORKER SERVICE/OBJECT should keep consistent. Refactor not made for following static props of laravel offical services, so enure they are always same:
-  - [ ] Illuminate\Pagination\Paginator:: currentPathResolver,currentPageResolver,viewFactoryResolver,defaultView,defaultSimpleView
-  - [ ] Illuminate\Database\Eloquent\Model::globalScopes ( [Global Scopes](https://laravel.com/docs/5.6/eloquent#global-scopes) ) is an associated array, its values on the same key should always be same.
-  - [ ] If you use [Laravel Macros](https://tighten.co/blog/the-magic-of-laravel-macros), an object's [Macros](https://tighten.co/blog/the-magic-of-laravel-macros/) with same name should always be same if the object is made on worker, like addGlobalScope.
+
 
 - [ ] if it has ref attibutes, like app['events'] has an attribubte `container`, the container must be also A COROUTINE-FRIENDLY SERVICE
 
@@ -46,6 +43,11 @@
 - [ ] [more](#clone-service-or-worker-serviceobject)
 
 # CLONE SERVICE or WORKER SERVICE/OBJECT
+
+- [ ] static props should keep consistent. If coroutine used, they must keep same; if not, the changes in a request should not harm the next request. Refactor not made for [following static props of laravel offical services](https://github.com/scil/LaravelFly/wiki/Coding-Requirement#12-consistency-requirements-about-static-props), so pay some attension to them:
+  - [ ] Illuminate\Pagination\Paginator:: currentPathResolver,currentPageResolver,viewFactoryResolver,defaultView,defaultSimpleView
+  - [ ] Illuminate\Database\Eloquent\Model::globalScopes ( [Global Scopes](https://laravel.com/docs/5.6/eloquent#global-scopes) ) is an associated array, its values on the same key should always be same.
+  - [ ] If you use [Laravel Macros](https://tighten.co/blog/the-magic-of-laravel-macros), an object's [Macros](https://tighten.co/blog/the-magic-of-laravel-macros/) with same name should always be same if the object is made on worker, like addGlobalScope.
 
 - [ ] If it has ref to other CLONE SERVICEs like app('routes'), update the ref in `update_on_request` in config/laravelfly.php
 
