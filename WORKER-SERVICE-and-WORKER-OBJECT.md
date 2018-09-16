@@ -4,7 +4,7 @@ This kind of SERVICE that must satisfy folling conditions:
 
 1. singleton. A singleton service is made by by Illuminate\Containe\Application::singleton() or Illuminate\Containe\Application::instance()
 
-2. its vars should restore if any changes made in a request.
+2. its vars should restore if a change made in a request and harm the next request
 
 3. if it has ref attibutes, like app['events'] has an attribubte `container`, the attribute container must be also A WORKER SERVICE.
 
