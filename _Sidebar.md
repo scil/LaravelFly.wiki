@@ -14,6 +14,7 @@
   * [get server](https://github.com/scil/LaravelFly/wiki/get-server)
   * [share vars between worker process](https://github.com/scil/LaravelFly/wiki/share) 
   * [events](https://github.com/scil/LaravelFly/wiki/events)
+  * [fly()](https://github.com/scil/LaravelFly/wiki/fly-function)
 - Design
   * [Basicis](https://github.com/scil/LaravelFly/wiki/Design-Basics)
   * [Design Rule](https://github.com/scil/LaravelFly/wiki/Design-Rule)
