@@ -6,7 +6,7 @@
   * [Base Items](https://github.com/scil/LaravelFly/wiki/Mode-Map-Base-Items)
   * [None-Base Items](https://github.com/scil/LaravelFly/wiki/Mode-Map-None-Base-Items)
   * [Memory Increase Under Control](https://github.com/scil/LaravelFly/wiki/Memory-Increase-Under-Control)
-* [Mode Backup Safety Checklist](https://github.com/scil/LaravelFly/wiki/Mode-Backup-Safety-Checklist)
+* Mode Backup [Safety Checklist](https://github.com/scil/LaravelFly/wiki/Mode-Backup-Safety-Checklist)
 
 # Mode Map Base Items
 
