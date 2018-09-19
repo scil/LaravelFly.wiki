@@ -1,4 +1,15 @@
 
+# All of Safety Checklist
+
+* Mode Map
+  * [Stale Reference](https://github.com/scil/LaravelFly/wiki/Mode-Map-Stale-Reference)
+  * [Base Items](https://github.com/scil/LaravelFly/wiki/Mode-Map-Base-Items)
+  * [None-Base Items](https://github.com/scil/LaravelFly/wiki/Mode-Map-None-Base-Items)
+  * [Memory Increase Under Control](https://github.com/scil/LaravelFly/wiki/Memory-Increase-Under-Control)
+* [Mode Backup Safety Checklist](https://github.com/scil/LaravelFly/wiki/Mode-Backup-Safety-Checklist)
+
+# Mode Map Base Items
+
 item   | Data Pollution  |  note | Memory Leak| note| config
 ------------ | ------------ | ------------- | ------------- | ------------- | ------------- 
 Application   | √  |   | | | -
@@ -32,4 +43,5 @@ PHP Config | 🖏  | should not changed in any requests when LARAVELFLY_COROUTIN
 - 🕅: __macros__ with same name should keep same.In Mode Map, Laravel Macros are not supported to avoid data pollution, because in most situations macros are always same.
 
 - clone👀 means LaravelFly has handled the [Stale Reference](https://github.com/scil/LaravelFly/wiki/clone-and-Stale-Reference) problems in Laravel Official objects.
+
 
