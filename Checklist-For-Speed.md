@@ -47,7 +47,7 @@
 
 # CLONE SERVICE or WORKER SERVICE/OBJECT
 
-- [ ] static props should keep consistent. If coroutine used, they must keep same; if not, the changes in a request should not harm the next request. Refactor not made for [following static props of laravel offical services](https://github.com/scil/LaravelFly/wiki/Coding-Requirement#12-consistency-requirements-about-static-props), so pay some attension to them:
+- [ ] static props should keep consistent. If coroutine used, they must keep same; if not, the changes in a request should not harm the next request. Refactor not made for [following static props of laravel offical services](https://github.com/scil/LaravelFly/wiki/Coding-Requirement#12-consistency-requirements-about-static-props), so pay some attension to them (If you really need refactor, use `use StaticDict`):
   - [ ] Illuminate\Pagination\Paginator:: currentPathResolver,currentPageResolver,viewFactoryResolver,defaultView,defaultSimpleView
   - [ ] Illuminate\Database\Eloquent\Model::globalScopes ( [Global Scopes](https://laravel.com/docs/5.6/eloquent#global-scopes) ) is an associated array, its values on the same key should always be same.
   - [ ] If you use [Laravel Macros](https://tighten.co/blog/the-magic-of-laravel-macros), an object's [Macros](https://tighten.co/blog/the-magic-of-laravel-macros/) with same name should always be same if the object is made on worker, like addGlobalScope.
