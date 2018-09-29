@@ -52,7 +52,7 @@ This line avoids error `Call to undefined function tinker()`  when you use php-f
 ```
 This feature depends on [laravel-s](https://github.com/hhxsv5/laravel-s).
 
-* Redis Driver supporting coroutine
+## Redis Driver supporting coroutine
 
 1. install [hiredis](https://github.com/redis/hiredis)
 ```
