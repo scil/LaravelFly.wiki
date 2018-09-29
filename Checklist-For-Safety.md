@@ -71,15 +71,23 @@ Woud you like to use `setlocle()` in requests for users from different region? I
 
 # Third-party or you own service providers
 
-## Across service providers
+[ ] decide when it's registered and booted. By default, a third-party service provider would be treated as an across service provider, registered on worker and booted in each request.
 
-by default, a third-party service provider would be treated as an across ps, registered on worker and booted in each request.
+## A. Across service providers
 
-- [ ] Ensure `App\Providers\RouteServiceProvider::class => 'across', `  in 'providers_on_worker' in config/laravelfly.php if your routes defined in web.php or api.php use third-party service.
-- [ ] Ensure `App\Providers\EventServiceProvider::class => 'across',` if this service provider uses third-party service in method `boot()`. set 'request' instead of 'across` if method `register()` uses third-party service.
+- [ ] Ensure `App\Providers\RouteServiceProvider::class => 'across', `  in 'providers_on_worker' in config/laravelfly.php if your routes defined in web.php or api.php use your new service.
+
+- [ ] Ensure `App\Providers\EventServiceProvider::class => 'across',` if this event service provider uses your new service in method `boot()`. set 'request' instead of 'across` if method `register()` uses new service.
+
 - [ ] Same rules for other providers like `AuthServiceProvider` , `AppServiceProvider` and so on.
 
-## Make worker service providers for speed?
+## B. Request Service Provider
+
+Be registered and booted in each request.
+
+- [ ] put your new service provider into ` 'providers_in_request' `
+
+## C. Make worker service providers for speed?
 
 Like a service provider to be registered and booted before any request? see [checklist for speed](https://github.com/scil/LaravelFly/wiki/Checklist-for-speed)
 
