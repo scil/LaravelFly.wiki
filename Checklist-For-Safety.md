@@ -27,8 +27,8 @@ grep  -H -n -r -E "\bexit\(|\bdie\(|[^>]header\(|\bsetcookie\(|\bsetrawcookie\(|
 
 # non-allowed functions in some cases
 
-- [ ] ~~flush()/ob_flush()/ob_end_flush()/ob_implicit_flush()~~ for Laravel response, only use Laravel API
-- [ ] ~~include_once/require_once~~ when including php code files which are not about class/interface/trait/function, see [include_once/require_once](To include the files about class/interface/trait/function)
+- [ ] ~~flush()/ob_flush()/ob_end_flush()/ob_implicit_flush()~~ for Laravel response, please only use Laravel API
+- [ ] ~~include_once/require_once~~ when including php code files which are not about class/interface/trait/function. See [include_once/require_once](To include the files about class/interface/trait/function)
 
 ```
 grep  -H -n -r -E "\bflush\(|\bob_flush\("  $package_dir 
