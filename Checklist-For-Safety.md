@@ -48,7 +48,7 @@ grep  -H -n -r -E "\binclude_once\(|\brequire_once\("  $package_dir
 - [ ] `const LARAVELFLY_COROUTINE = false;` in fly.conf.php
 
 - [ ] Restore maybe needed if `ini_set()`, `setlocale()`, `set_include_path()`, `set_exception_handler()` or `set_error_handler()` is used in a request.    
-Restore is not always necessary, for example [mcamara/laravel-localization](https://github.com/mcamara/laravel-localization) run `setlocale(LC_TIME, $regional . $suffix);` in each request and do not need restore.
+Restore is not always necessary, for example [mcamara/laravel-localization](https://github.com/mcamara/laravel-localization) run `setlocale(LC_TIME, $regional . $suffix);` in each request, so restore not necessary.
 
 ```
 grep  -H -n -r -E "\bini_set\(|\bsetlocale\(|\bset_include_path\(|\bset_exception_handler\(|\bset_error_handler\("  $package_dir
@@ -63,7 +63,7 @@ grep  -H -n -r -E "\bini_set\(|\bsetlocale\(|\bset_include_path\(|\bset_exceptio
 
 - [ ] $_SERVER can only be used to fetch server info, not client info
 
-- [ ] `ini_set()`, `setlocale()`, `set_include_path()`, `set_exception_handler()` and `set_error_handler()` can be only used on worker (before any requests), not in any requests.
+- [ ] `ini_set()`, `setlocale()`, `set_include_path()`, `set_exception_handler()` and `set_error_handler()` may be very dangerous if they are used in a request. Take care, avoid crash. Woud you like to use `setlocle()` in requests for different users? I think you'd better provide this snack on front end, using javascript.
 
 - [ ] [Coroutine Coding Rules](https://github.com/scil/LaravelFly/wiki/Coding-Requirement#2-coroutine-coding-rules)
 
