@@ -50,7 +50,7 @@ This line avoids error `Call to undefined function tinker()`  when you use php-f
     ...
 ],
 ```
-This feature depends on [laravel-s](https://github.com/hhxsv5/laravel-s).
+This feature uses codes from [laravel-s](https://github.com/hhxsv5/laravel-s).
 
 ## Redis Driver supporting coroutine
 
