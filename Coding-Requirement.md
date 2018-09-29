@@ -23,17 +23,6 @@ According to Laruence's blog [Do NOT USE (include/require)_once](http://www.laru
 
 The max size of `GET` request's header is `8KB`.
 
-## 4. global vars are not global any more
-
-Global vars are only global in single swoole worker.
-
-Swoole workers run in different process, vars are not shared by different workers. 
-
-Methods to share vars between workers:
-* Swoole tools like Table, Channel, ...
-* Yac, Redis, Memcached, ...
-
-
 ## 5. Memory Control Requirements
 
 Infinitely appending element into static/global variable will lead to memory leak.
