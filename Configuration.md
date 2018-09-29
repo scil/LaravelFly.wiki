@@ -42,13 +42,7 @@ This line avoids error `Call to undefined function tinker()`  when you use php-f
 * Config and restart nginx: swoole http server lacks some http functions, so it's better to use swoole with other http servers like nginx. There is a nginx site conf example at `vendor/scil/laravel-fly/config/nginx+swoole.conf`.
 
 
-* if you want to use mysql persistent, add following to config/database.php
-```
-'options' => [
-    PDO::ATTR_PERSISTENT => true,
-],
-```
-* In Mode Map, MySql coroutine can be used. Ensure `const LARAVELFLY_COROUTINE = true;` in fly.conf.php, then add 'coroutine' => true, to config/database. This feature is still under dev.
+* MySql coroutine can be used. Ensure `const LARAVELFLY_COROUTINE = true;` in fly.conf.php, then add 'coroutine' => true, to config/database. This feature is still under dev.
 ```
 'mysql' => [
     'driver' => 'mysql',
@@ -56,6 +50,30 @@ This line avoids error `Call to undefined function tinker()`  when you use php-f
     ...
 ],
 ```
-This feature depends on [laravel-s](https://github.com/hhxsv5/laravel-s/tree/d5f035c598c0a605a59c1f68c50068b21523d610) and still under dev.
+This feature depends on [laravel-s](https://github.com/hhxsv5/laravel-s).
 
+* Redis Driver supporting coroutine
+
+```
+    'redis' => [
+
+        'client' => 'swoole_redis',
+
+
+        'default' => [
+            'host' => env('REDIS_HOST', '127.0.0.1'),
+            'password' => env('REDIS_PASSWORD', null),
+            'port' => env('REDIS_PORT', 6379),
+            'database' => 0,
+
+            'var_serialize'=>false, // if serialize php var
+        ],
+
+    ],
+
+
+```
+note:
+- not implemented methods: scan object sort migrate hscan sscan zscan
+- no support cluster
 
