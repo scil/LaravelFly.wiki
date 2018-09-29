@@ -41,7 +41,7 @@ grep  -H -n -r -E "\binclude_once\(|\brequire_once\("  $package_dir
 
 # Coroutine
 
-- [ ] decide whether to use coroutine. If you love coroutine db, connections pool, select B.
+- [ ] decide whether to use coroutine. If you'd like coroutine db, connections pool, select B.
 
 ## A. no coroutine
 
@@ -64,7 +64,7 @@ grep  -H -n -r -E "\bini_set\(|\bsetlocale\(|\bset_include_path\(|\bset_exceptio
 - [ ] $_SERVER can only be used to fetch server info, not client info
 
 - [ ] `ini_set()`, `setlocale()`, `set_include_path()`, `set_exception_handler()` and `set_error_handler()` may be very dangerous if they are used in a request. Take care, avoid crash.    
-Woud you like to use `setlocle()` in requests for users from different region? I think you'd better provide this snack on front end, using javascript, like [JsWorld](http://software.dzhuvinov.com/jsworld.html) [Moment.js](http://momentjs.com).  
+Woud you like to use `setlocle()` in requests for users from different region? I think you'd better provide this snack on front end, using javascript, like [JsWorld](http://software.dzhuvinov.com/jsworld.html) [Moment.js](http://momentjs.com). If you really want to use it, make sure there is no coroutine jump with it and its usage like `Carbon::now()->formatLocalized('%A %d %B %Y'); `
 (By the way, feel free to use `app()->setLocale`, `app('translator')->setLocale`)
 
 - [ ] [Coroutine Coding Rules](https://github.com/scil/LaravelFly/wiki/Coding-Requirement#2-coroutine-coding-rules)
