@@ -2,14 +2,14 @@
   * [Configuration](https://github.com/scil/LaravelFly/wiki/Configuration)
   * [Third Party Packages Config Examples](https://github.com/scil/LaravelFly/wiki/Third-Party-Packages-Config-Examples)
   * [Commands](https://github.com/scil/LaravelFly/wiki/Commands)
-- Depoy and OS Configuration
-  * [systemd](https://github.com/scil/LaravelFly/wiki/systemd)
-  * [linux kernel](https://github.com/scil/LaravelFly/wiki/kernel)
 - Coding Guideline
   * [Requirement](https://github.com/scil/LaravelFly/wiki/Coding-Requirement)
   * [Best Practice](https://github.com/scil/LaravelFly/wiki/Best-Practice)
   * [Checklist For Safety](https://github.com/scil/LaravelFly/wiki/Checklist-For-Safety)
   * [Checklist For Speed](https://github.com/scil/LaravelFly/wiki/Checklist-For-Speed)
+- Depoy and OS Configuration
+  * [systemd](https://github.com/scil/LaravelFly/wiki/systemd)
+  * [linux kernel](https://github.com/scil/LaravelFly/wiki/kernel)
 - New API
   * [get server](https://github.com/scil/LaravelFly/wiki/get-server)
   * [share vars between worker process](https://github.com/scil/LaravelFly/wiki/share) 
