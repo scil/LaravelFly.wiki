@@ -64,7 +64,7 @@ grep  -H -n -r -E "\bini_set\(|\bsetlocale\(|\bset_include_path\(|\bset_exceptio
 - [ ] $_SERVER can only be used to fetch server info, not client info
 
 - [ ] `ini_set()`, `setlocale()`, `set_include_path()`, `set_exception_handler()` and `set_error_handler()` may be very dangerous if they are used in a request. Take care, avoid crash.    
-Woud you like to use `setlocle()` in requests for users from different region? I think you'd better provide this snack on front end, using javascript.  
+Woud you like to use `setlocle()` in requests for users from different region? I think you'd better provide this snack on front end, using javascript, like [JsWorld](http://software.dzhuvinov.com/jsworld.html) [Moment.js](http://momentjs.com).  
 (By the way, feel free to use `app()->setLocale`, `app('translator')->setLocale`)
 
 - [ ] [Coroutine Coding Rules](https://github.com/scil/LaravelFly/wiki/Coding-Requirement#2-coroutine-coding-rules)
