@@ -68,7 +68,8 @@ sudo ldconfig
 ```
 'redis' => [
 
-    'client' => defined('LARAVELFLY_COROUTINE') && LARAVELFLY_COROUTINE ? 'swoole-redis' : 'predis',
+    'client' => defined('LARAVELFLY_COROUTINE') && LARAVELFLY_COROUTINE &&
+                class_exists('Swoole\Coroutine\Redis') ? 'swoole-redis' : 'predis',
 
     'default' => [
         'host' => env('REDIS_HOST', '127.0.0.1'),
