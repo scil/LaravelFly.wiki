@@ -103,15 +103,15 @@ static props should keep consistent.
 
 Mode Map uses coroutine, so different requests can be handled by server concurrently. Suppose the server is handling a request, meet `co::sleep(3)` , then it goes to handle another request, later go back to the first request.
 
-- Coroutine can not be used with route definition in route files, as there is no coroutine refactor for 'groupStack' in fly\Router.php.
+- Coroutine can not be used with route definition in route files, as I've moved coroutine refactor for 'groupStack' in vendor/scil/laravel-fly-files/src/Router.php.
    ```
     Route::get('/', 'Controller@home');
    
-    // this line is not valid, as it will be executed by Router.php which has no coroutine support for groupStack
+    // ❌ this line is not valid, as it will be executed by Router.php which has no coroutine support for groupStack
     co::sleep(100); 
    
     Route::get('/test', function () {
-       co::sleep(100); // this line is valid.
+       co::sleep(100); // ✔️ this line is valid. 
    });
    ```
 
