@@ -1,4 +1,4 @@
-1. Edit server conf file fly.conf.php. Try your best to make all of the items in LARAVELFLY_SERVICES to be true. ( Exception: 'redis' 'filesystem.cloud' and 'broadcast' to be true when they are used.)
+1. Edit server conf file fly.conf.php. Try your best to make as many of the items in LARAVELFLY_SERVICES to be true as possible. ( Exception: 'redis' 'filesystem.cloud' and 'broadcast' to be 'use' when they are used.)
 
-2. All of wildcard event listeners , are registered on worker (before any requests), then event listeners cache are helpful.
+2. All of wildcard event listeners , are registered on worker (before any requests), then event listeners cache are helpful. So Debugbar would disable the cache.
 
