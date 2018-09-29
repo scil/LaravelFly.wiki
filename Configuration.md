@@ -66,20 +66,20 @@ sudo ldconfig
 3. edit config/database.php
 
 ```
-    'redis' => [
+'redis' => [
 
-        'client' => defined('LARAVELFLY_COROUTINE') && LARAVELFLY_COROUTINE ? 'swoole-redis' : 'predis',
+    'client' => defined('LARAVELFLY_COROUTINE') && LARAVELFLY_COROUTINE ? 'swoole-redis' : 'predis',
 
-        'default' => [
-            'host' => env('REDIS_HOST', '127.0.0.1'),
-            'password' => env('REDIS_PASSWORD', null),
-            'port' => env('REDIS_PORT', 6379),
-            'database' => 0,
+    'default' => [
+        'host' => env('REDIS_HOST', '127.0.0.1'),
+        'password' => env('REDIS_PASSWORD', null),
+        'port' => env('REDIS_PORT', 6379),
+        'database' => 0,
 
-            'var_serialize'=>false, // if serialize php var
-        ],
-
+        'var_serialize'=>false, // if serialize php var
     ],
+
+],
 
 
 ```
