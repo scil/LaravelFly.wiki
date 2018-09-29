@@ -2,3 +2,6 @@
 
 2. All of wildcard event listeners , are registered on worker (before any requests), then event listeners cache are helpful. So Debugbar would disable the cache.
 
+3. Swoole workers run in different process, vars are not shared by different workers. Methods to share vars between workers:
+  * Swoole tools like Table, Channel, ...
+  * Yac, Redis, Memcached, ...
