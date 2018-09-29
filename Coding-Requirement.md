@@ -21,7 +21,7 @@ According to Laruence's blog [Do NOT USE (include/require)_once](http://www.laru
 
 ## 3. cookie size
 
-The max size of `GET` request's header is `8KB`, restricted by `Swoole`, the big `Cookie` will lead to parse `$_COOKIE` fail.
+The max size of `GET` request's header is `8KB`.
 
 ## 4. global vars are not global any more
 
@@ -61,14 +61,14 @@ public function test(Request $req)
 
 ## 1.1 Consistency Requirements 
 
-1. php configuration should keep same in any requests. Any changes of php configuration must be made before any requests (that is, made on worker ).
+1. If coroutine is used, php configuration should keep same in any requests. Any changes of php configuration must be made before any requests (that is, made on worker ). 
 
 2. constants should keep same in all requests. 
 
 3. Super global vars like $_GET, $_POST should not be used if coroutine is used in your code.
 
 4. Localization. The same key for a lang should always be found in the same file.  
-Give __('hello',[],'fr'), if 'hello' is found in 'lang-1/fr.json' in a request, found in 'lang-2/fr.json' in another request, LaravelFly should not be used, some changed should be made in `src/LaravelFly/Map/Illuminate/Translation` and then the cache `$loaded` in `app('translator')` would be not so much useful.
+Give __('hello',[],'fr'), if 'hello' is found in 'lang-1/fr.json' in a request, found in 'lang-2/fr.json' in another request, some changed should be made in `src/LaravelFly/Map/Illuminate/Translation` and then， the cache `$loaded` in `app('translator')` would be not so much useful.
 
 ## 1.2 Consistency Requirements about static props
 
