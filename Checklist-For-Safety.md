@@ -41,7 +41,7 @@ grep  -H -n -r -E "\binclude_once\(|\brequire_once\("  $package_dir
 
 # Coroutine
 
-- [ ] decide whether to use coroutine
+- [ ] decide whether to use coroutine. If you love coroutine db, connections pool, select B.
 
 ## A. no coroutine
 
@@ -59,7 +59,7 @@ grep  -H -n -r -E "\bini_set\(|\bsetlocale\(|\bset_include_path\(|\bset_exceptio
 
 - [ ] `const LARAVELFLY_COROUTINE = true;` in fly.conf.php
 
-- [ ] do not use $_GET or $_POST
+- [ ] do not use $_GET or $_POST. Working with coroutines, cpu would jump from one request to another, $_GET is useless and harmful.
 
 - [ ] $_SERVER can only be used to fetch server info, not client info
 
