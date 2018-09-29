@@ -38,7 +38,7 @@ Methods to share vars between workers:
 
 Infinitely appending element into static/global variable will lead to memory leak.
 
-This rule also works for variables in **worker objects**( objects or laravel services that made before any requests ).
+This rule also works for variables in [worker objects](https://github.com/scil/LaravelFly/wiki/WORKER-SERVICE-and-WORKER-OBJECT)( objects or laravel services that made before any requests ).
 
 ```
 // Some class
