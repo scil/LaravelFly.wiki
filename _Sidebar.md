@@ -4,9 +4,9 @@
   * [Commands](https://github.com/scil/LaravelFly/wiki/Commands)
 - Coding Guideline
   * [Requirement](https://github.com/scil/LaravelFly/wiki/Coding-Requirement)
-  * [Best Practice](https://github.com/scil/LaravelFly/wiki/Best-Practice)
   * [Checklist For Safety](https://github.com/scil/LaravelFly/wiki/Checklist-For-Safety)
   * [Checklist For Speed](https://github.com/scil/LaravelFly/wiki/Checklist-For-Speed)
+  * [Best Practice](https://github.com/scil/LaravelFly/wiki/Best-Practice)
 - Depoy and OS Configuration
   * [systemd](https://github.com/scil/LaravelFly/wiki/systemd)
   * [linux kernel](https://github.com/scil/LaravelFly/wiki/kernel)
