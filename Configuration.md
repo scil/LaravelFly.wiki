@@ -68,7 +68,7 @@ sudo ldconfig
 ```
     'redis' => [
 
-        'client' => 'swoole_redis',
+        'client' => 'swoole-redis',
 
 
         'default' => [
