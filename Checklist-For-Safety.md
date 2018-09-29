@@ -1,4 +1,4 @@
-- [ ] size of `GET` request's header is smaller than `8KB`, restricted by Swoole, the big `Cookie` will lead to parse cookies fail.
+- [ ] size of `GET` request's header is smaller than `8KB`, restricted by Swoole, big cookies will make cookies parsing fail.
 
 # non-allowed functions
 
