@@ -7,9 +7,10 @@
   * [Checklist For Safety](https://github.com/scil/LaravelFly/wiki/Checklist-For-Safety)
   * [Checklist For Speed](https://github.com/scil/LaravelFly/wiki/Checklist-For-Speed)
   * [Best Practice](https://github.com/scil/LaravelFly/wiki/Best-Practice)
-- Depoy and OS Configuration
+- Deploy and OS Configuration
   * [systemd](https://github.com/scil/LaravelFly/wiki/systemd)
   * [linux kernel](https://github.com/scil/LaravelFly/wiki/kernel)
+  * [Deploy](https://github.com/scil/LaravelFly/wiki/Deploy)
 - New API
   * [get server](https://github.com/scil/LaravelFly/wiki/get-server)
   * [share vars between worker process](https://github.com/scil/LaravelFly/wiki/share) 
