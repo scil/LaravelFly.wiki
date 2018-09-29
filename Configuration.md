@@ -54,6 +54,17 @@ This feature depends on [laravel-s](https://github.com/hhxsv5/laravel-s).
 
 * Redis Driver supporting coroutine
 
+1. install [hiredis](https://github.com/redis/hiredis)
+```
+sudo make
+sudo make install
+sudo ldconfig
+```
+
+2. install swoole with `--enable-async-redis`
+
+3. edit config/database.php
+
 ```
     'redis' => [
 
