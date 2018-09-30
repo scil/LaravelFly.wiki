@@ -4,7 +4,8 @@
 
 - [ ] ~~exit()/die()~~ , 
 
-- [ ] dd() can only be used if you remove `exit(1);` from its body.  `vendor/symfony/var-dumper/Resources/functions/dump.php`
+- [ ] `dd()` can only be used if you change `exit(1);` to ` defined('LARAVELFLY_MODE') || exit(1);
+` in its body. File: `vendor/symfony/var-dumper/Resources/functions/dump.php`
 
 - [ ] ~~header()~~ , use Laravel API: $response->header
 - [ ] ~~setcookie()~~, use Laravel API: $response->cookie
