@@ -38,7 +38,7 @@ grep  -H -n -r -E "\binclude_once\(|\brequire_once\("  $package_dir
 
 # Coroutine
 
-- [ ] decide whether to use coroutine. If you'd like coroutine db, connections pool, select B.
+- [ ] decide whether to use coroutine. If you'd like coroutine http client, coroutine db, connections pool, select B.
 
 ## A. no coroutine
 
