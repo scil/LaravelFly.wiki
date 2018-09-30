@@ -2,7 +2,9 @@
 
 # non-allowed functions
 
-- [ ] ~~exit()/die()~~ , dd() can be used if you remove `exit(1);` from its body.
+- [ ] ~~exit()/die()~~ , 
+
+- [ ] dd() can only be used if you remove `exit(1);` from its body.  `vendor/symfony/var-dumper/Resources/functions/dump.php`
 
 - [ ] ~~header()~~ , use Laravel API: $response->header
 - [ ] ~~setcookie()~~, use Laravel API: $response->cookie
