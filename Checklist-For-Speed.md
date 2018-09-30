@@ -39,7 +39,7 @@
 
 
 
-- [ ] if it has ref attibutes, like app['events'] has an attribubte `container`, the container must be also A COROUTINE-FRIENDLY SERVICE
+- [ ] if it has ref attibutes, the ref object must be A COROUTINE-FRIENDLY SERVICE. Give app['events'], it has an attribubte `container`, the container must be also A COROUTINE-FRIENDLY SERVICE. Yes, it does, LaravelFly has make necessary refactor. But for third-party services, you should check out if it uses `app('request')`, `app('url')` or something not COROUTINE-FRIENDLY.
 
 - [ ] put `Third_Party/ServiceProvider::class => [ 'service_name' => true, ],`
 
