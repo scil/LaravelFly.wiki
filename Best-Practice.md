@@ -1,5 +1,4 @@
 1. Edit server conf file fly.conf.php. 
-
   - Try to keep `const LARAVELFLY_COROUTINE = true;`
 
   - Try your best to make as many of the items in LARAVELFLY_SERVICES to be true as possible. ( Exception: 'redis' 'filesystem.cloud' and 'broadcast' to be 'use' when they are used.)
@@ -8,4 +7,5 @@
 
 3. Swoole workers run in different process, vars are not shared by different workers. Methods to share vars between workers:
   * Swoole tools like Table, Channel, ...
+
   * Yac, Redis, Memcached, ...
