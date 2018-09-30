@@ -59,7 +59,7 @@ grep  -H -n -r -E "\bini_set\(|\bsetlocale\(|\bset_include_path\(|\bset_exceptio
 
 - [ ] `const LARAVELFLY_COROUTINE = true;` in fly.conf.php
 
-- [ ] do not use $_GET or $_POST. Working with coroutines, cpu would jump from one request to another, $_GET is useless and harmful.
+- [ ] do not use $_GET or $_POST. Working with coroutines, cpu would jump from one request to another, $_GET is useless and harmful. So are $_POST, $_FILES, $_COOKIE, $_REQUEST, $_SESSION.
 
 - [ ] $_SERVER can only be used to fetch server info, not client info
 
