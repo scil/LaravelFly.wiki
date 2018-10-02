@@ -27,7 +27,7 @@
 - [ ] ensure the service can be WORKER SERVICE, read [WORKER SERVICE and WORKER OBJECT](https://github.com/scil/LaravelFly/wiki/WORKER-SERVICE-and-WORKER-OBJECT). If refactor by extending 3rd party service provider, replace third-party service provider with new service provider.
   - [ ] singleton
   - [ ] its vars should restore if a change made in a request and harm the next request.
-  - [ ] If it has ref attibutes, like app['events'] has an attribubte `container`, the attribute container must be also A WORKER SERVICE.
+  - [ ] If it has ref attibutes, the ref must be also a WOKER SERVICE. Like app['events'] has an attribubte `container`, the attribute container must be also A WORKER SERVICE. By default, only `app('url') is not a WORKER SERVICE.
 
 - [ ] put `Third_Party/ServiceProvider::class => [ 'service_name' => true, ],`
 
@@ -39,7 +39,7 @@
 
 - [ ] if it has ref attibutes, the ref object must be A COROUTINE-FRIENDLY SERVICE.   
 Give app['events'], it has an attribubte `container`, the container must be also A COROUTINE-FRIENDLY SERVICE. Yes, it does, LaravelFly has make necessary refactor.   
-But for third-party services, you should check out if it uses `app('request')`, `app('url')` or something not COROUTINE-FRIENDLY.
+But for third-party services, you should check out if it uses `app('url')` or something not COROUTINE-FRIENDLY added by you. (And `app('request')` if `LARAVELFLY_SERVICES['request'] !== true `)
 
 - [ ] put `Third_Party/ServiceProvider::class => [ 'service_name' => true, ],`
 
