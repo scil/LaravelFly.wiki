@@ -37,6 +37,10 @@ This line avoids error `Call to undefined function tinker()`  when you use php-f
 
 ## Optional Config
 
+* [exclude folders from code inspection in PHPStorm](https://stackoverflow.com/questions/11129857/how-to-exclude-files-folders-from-code-inspection-in-phpstorm?rq=1):
+  - `vendor/scil/laravel-fly-files/offcial_files`
+  - `vendor/scil/laravel-fly/tests/offcial_files`
+
 * `composer require --dev "eaglewu/swoole-ide-helper:dev-master"` , which is useful in IDE development.
 
 * Config and restart nginx: swoole http server lacks some http functions, so it's better to use swoole with other http servers like nginx. There is a nginx site conf example at `vendor/scil/laravel-fly/config/nginx+swoole.conf`.
