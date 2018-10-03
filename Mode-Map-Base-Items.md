@@ -19,7 +19,7 @@ events | √  |  Dict   | √| Dict |
 router | 🖏 | 🕅 | | | 
 routes |  🔧 |  clone👀  | √ | props are associate arrays.|  LARAVELFLY_SERVICES['routes']
 url(clone) | 🖏  |  🕅; clone👀 [1],closure props 'sessionResolver','keyResolver', 'formatHostUsing','formatPathUsing' are not cloned but harmless. | √ | | 
-url | 🖏  |  🕅; closure props 'sessionResolver','keyResolver', 'formatHostUsing','formatPathUsing' are not cloned but harmless. | √ | | 
+url | 🖏  |  🕅; closure props 'sessionResolver','keyResolver', 'formatHostUsing','formatPathUsing' are not cloned but harmless. | √ | | LARAVELFLY_SERVICES['request']
 redirect(Redirector) | 🖏 |  🕅 | | | 
 Facade | √  |  Dict   | | | 
 config | √  |  Dict | √ | Methods set/push/prepend. |  
