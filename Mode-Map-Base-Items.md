@@ -18,7 +18,8 @@ ServiceProvider  | 🖏  | __'publishes', 'publishGroups'__ are used mainly in p
 events | √  |  Dict   | √| Dict | 
 router | 🖏 | 🕅 | | | 
 routes |  🔧 |  clone👀  | √ | props are associate arrays.|  LARAVELFLY_SERVICES['routes']
-url(UrlGenerator) | 🖏  |  🕅; clone👀 [1],closure props 'sessionResolver','keyResolver', 'formatHostUsing','formatPathUsing' are not cloned but harmless. | √ | | 
+url(clone) | 🖏  |  🕅; clone👀 [1],closure props 'sessionResolver','keyResolver', 'formatHostUsing','formatPathUsing' are not cloned but harmless. | √ | | 
+url | 🖏  |  🕅; closure props 'sessionResolver','keyResolver', 'formatHostUsing','formatPathUsing' are not cloned but harmless. | √ | | 
 redirect(Redirector) | 🖏 |  🕅 | | | 
 Facade | √  |  Dict   | | | 
 config | √  |  Dict | √ | Methods set/push/prepend. |  
