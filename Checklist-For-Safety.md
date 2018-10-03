@@ -38,19 +38,7 @@ grep  -H -n -r -E "\binclude_once\(|\brequire_once\("  $package_dir
 
 # Coroutine
 
-- [ ] decide whether to use coroutine. If you'd like coroutine http client, coroutine db, connections pool, select B.
-
-## A. no coroutine
-
-- [ ] `const LARAVELFLY_COROUTINE = false;` in fly.conf.php
-
-- [ ] Restore maybe needed if `ini_set()`, `setlocale()`, `set_include_path()`, `set_exception_handler()` or `set_error_handler()` is used in a request.    
-Restore is not always necessary, for example [mcamara/laravel-localization](https://github.com/mcamara/laravel-localization) run `setlocale(LC_TIME, $regional . $suffix);` in each request, so restore not necessary.
-
-```
-grep  -H -n -r -E "\bini_set\(|\bsetlocale\(|\bset_include_path\(|\bset_exception_handler\(|\bset_error_handler\("  $package_dir
-
-```
+- [ ] decide whether to use coroutine. If you'd like coroutine http client, coroutine db, connections pool, select A.
 
 ## B. using coroutine
 
@@ -65,6 +53,20 @@ Woud you like to use `setlocle()` in requests for users from different region? I
 (By the way, feel free to use `app()->setLocale`, `app('translator')->setLocale`)
 
 - [ ] [Coroutine Coding Rules](https://github.com/scil/LaravelFly/wiki/Coding-Requirement#2-coroutine-coding-rules)
+
+```
+grep  -H -n -r -E "\bini_set\(|\bsetlocale\(|\bset_include_path\(|\bset_exception_handler\(|\bset_error_handler\("  $package_dir
+
+```
+## B. no coroutine
+
+- [ ] `const LARAVELFLY_COROUTINE = false;` in fly.conf.php
+
+- [ ] Restore maybe needed if `ini_set()`, `setlocale()`, `set_include_path()`, `set_exception_handler()` or `set_error_handler()` is used in a request.    
+Restore is not always necessary, for example [mcamara/laravel-localization](https://github.com/mcamara/laravel-localization) run `setlocale(LC_TIME, $regional . $suffix);` in each request, so restore not necessary.
+
+
+
 
 # Third-party or you own service providers
 
