@@ -25,9 +25,9 @@
 - [ ] its props will not change in any requests. For associate array type, changed are allowed if there is no harm.
 
 - [ ] if it has ref attibutes, the ref object must be A COROUTINE-FRIENDLY SERVICE.   
-Give app['events'], it has an attribubte `container`, the container must be also A COROUTINE-FRIENDLY SERVICE. Yes, it does, LaravelFly has make necessary refactor.   
+Give app['events'], it has an attribubte `container`, the container must be also A COROUTINE-FRIENDLY SERVICE. Yes, the container is, as LaravelFly has make necessary refactor.   
 But for third-party services, you should check out if it uses something not COROUTINE-FRIENDLY added by you. 
-  - Note: if `LARAVELFLY_SERVICES['request'] != true `,  `app('request') and `app('url') are not COROUTINE-FRIENDLY SERVICEs.
+  - Note: if `LARAVELFLY_SERVICES['request'] != true `,  `app('request') and `app('url')` are not COROUTINE-FRIENDLY SERVICEs.
 
 - [ ] put `Third_Party/ServiceProvider::class => [ 'service_name' => true, ],`
 
