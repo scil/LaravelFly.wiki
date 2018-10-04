@@ -7,6 +7,20 @@
 - [ ] ~~session_start()/session_create_id()~~ ... , so Symfony\Component\HttpFoundation\Session\Storage\NativeSessionStorage is not allowed. use Laravel API.
 - [ ] ~~http_response_code()~~, use Laravel API like setStatusCode(404); or abort(404);
 
+```
+#!/usr/bin/env bash
+
+# simple bash script to check out related functions
+
+package_dir=vendor/mcamara/laravel-localization/src
+
+# find out: exit( die( header( setcookie( setrawcookie( session_start http_response_code
+# but ignore: >header // e.g. $request->header('Accept-Language')
+grep  -H -n -r -E "\bexit\(|\bdie\(|[^>]header\(|\bsetcookie\(|\bsetrawcookie\(|\bsession_start\(|\bhttp_response_code\("  $package_dir 
+
+
+
+```
 
 # non-allowed functions in some cases
 
@@ -45,6 +59,9 @@ Woud you like to use `setlocle()` in requests for users from different region? I
 - [Coroutine Coding Rules](https://github.com/scil/LaravelFly/wiki/Coding-Requirement#2-coroutine-coding-rules)
   - [ ] Coroutine does not coexist with route definition in route files
 
+```
+grep  -H -n -r -E "\bini_set\(|\bsetlocale\(|\bset_include_path\(|\bset_exception_handler\(|\bset_error_handler\("  $package_dir
+```
 
 ## B. no coroutine
 
