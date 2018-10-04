@@ -8,26 +8,16 @@
 - [ ] ~~http_response_code()~~, use Laravel API like setStatusCode(404); or abort(404);
 
 
-
-```
-#!/usr/bin/env bash
-
-# simple bash script to check out related functions
-
-package_dir=vendor/mcamara/laravel-localization/src
-
-# find out: exit( die( header( setcookie( setrawcookie( session_start http_response_code
-# but ignore: >header // e.g. $request->header('Accept-Language')
-grep  -H -n -r -E "\bexit\(|\bdie\(|[^>]header\(|\bsetcookie\(|\bsetrawcookie\(|\bsession_start\(|\bhttp_response_code\("  $package_dir 
-
-```
-
 # non-allowed functions in some cases
 
 - [ ] ~~flush()/ob_flush()/ob_end_flush()/ob_implicit_flush()~~ for Laravel response, please only use Laravel API
 - [ ] ~~include_once/require_once~~ when including php code files which are not about class/interface/trait/function. See [include_once/require_once](To include the files about class/interface/trait/function)
 
 ```
+#!/usr/bin/env bash
+
+# simple bash script to check out related functions
+
 grep  -H -n -r -E "\bflush\(|\bob_flush\("  $package_dir 
 grep  -H -n -r -E "\binclude_once\(|\brequire_once\("  $package_dir 
 ```
@@ -55,10 +45,7 @@ Woud you like to use `setlocle()` in requests for users from different region? I
 - [Coroutine Coding Rules](https://github.com/scil/LaravelFly/wiki/Coding-Requirement#2-coroutine-coding-rules)
   - [ ] Coroutine does not coexist with route definition in route files
 
-```
-grep  -H -n -r -E "\bini_set\(|\bsetlocale\(|\bset_include_path\(|\bset_exception_handler\(|\bset_error_handler\("  $package_dir
 
-```
 ## B. no coroutine
 
 - [ ] `const LARAVELFLY_COROUTINE = false;` in fly.conf.php
@@ -66,7 +53,10 @@ grep  -H -n -r -E "\bini_set\(|\bsetlocale\(|\bset_include_path\(|\bset_exceptio
 - [ ] Restore maybe needed if `ini_set()`, `setlocale()`, `set_include_path()`, `set_exception_handler()` or `set_error_handler()` is used in a request.    
 Restore is not always necessary, for example [mcamara/laravel-localization](https://github.com/mcamara/laravel-localization) run `setlocale(LC_TIME, $regional . $suffix);` in each request, so restore not necessary.
 
+```
+grep  -H -n -r -E "\bini_set\(|\bsetlocale\(|\bset_include_path\(|\bset_exception_handler\(|\bset_error_handler\("  $package_dir
 
+```
 
 
 # Third-party or you own service providers
