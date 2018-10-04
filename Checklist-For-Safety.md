@@ -7,10 +7,25 @@
 - [ ] ~~session_start()/session_create_id()~~ ... , so Symfony\Component\HttpFoundation\Session\Storage\NativeSessionStorage is not allowed. use Laravel API.
 - [ ] ~~http_response_code()~~, use Laravel API like setStatusCode(404); or abort(404);
 
+The best way to disable functions.
+```
+# php.ini
+disable_functions="header, setcookie, session_start, session_create_id, http_response_code"
+```
+
+A simple way to find out related functions
+```
+disable_functions=header,setcookie,session_start,session_create_id,http_response_code
+sudo php -d disable_functions="$disable_functions" vendor/scil/laravel-fly/bin/fly start
+```
+
+
+A simple bash script to check out related functions in a package
+
 ```
 #!/usr/bin/env bash
 
-# simple bash script to check out related functions
+
 
 package_dir=vendor/mcamara/laravel-localization/src
 
@@ -26,6 +41,15 @@ grep  -H -n -r -E "\bexit\(|\bdie\(|[^>]header\(|\bsetcookie\(|\bsetrawcookie\(|
 
 - [ ] ~~flush()/ob_flush()/ob_end_flush()/ob_implicit_flush()~~ for Laravel response, please only use Laravel API
 - [ ] ~~include_once/require_once~~ when including php code files which are not about class/interface/trait/function. See [include_once/require_once](To include the files about class/interface/trait/function)
+
+
+Use php directive to find out them.
+```
+disable_functions=flush,ob_flush,ob_end_flush,ob_implicit_flush,include_once,require_once
+sudo php -d disable_functions="$disable_functions" vendor/scil/laravel-fly/bin/fly start
+```
+
+A script.
 
 ```
 #!/usr/bin/env bash
@@ -58,6 +82,14 @@ Woud you like to use `setlocle()` in requests for users from different region? I
 
 - [Coroutine Coding Rules](https://github.com/scil/LaravelFly/wiki/Coding-Requirement#2-coroutine-coding-rules)
   - [ ] Coroutine does not coexist with route definition in route files
+
+Use php directive to find out them.
+```
+disable_functions=set_include_path,set_exception_handler,set_error_handler
+sudo php -d disable_functions="$disable_functions" vendor/scil/laravel-fly/bin/fly start
+```
+
+A bash script
 
 ```
 grep  -H -n -r -E "\bini_set\(|\bsetlocale\(|\bset_include_path\(|\bset_exception_handler\(|\bset_error_handler\("  $package_dir
