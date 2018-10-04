@@ -54,7 +54,7 @@ But for third-party services, you should check out if it uses something not CORO
 
 - [ ] If it has ref to other CLONE SERVICEs, update the ref in `update_on_request` in config/laravelfly.php. By default, LaravelFly would output CLONE SERVICEs to console.
 
-- [ ] If if `LARAVELFLY_SERVICES['request'] != true ` and the service has an ref to app('request') or app('url'), like ([mcamara/laravel-localization](https://github.com/mcamara/laravel-localization/blob/master/src/Mcamara/LaravelLocalization/LaravelLocalization.php#L50) it should be updated like this
+  - [ ] If `LARAVELFLY_SERVICES['request'] != true ` and the service has an ref to app('request') or app('url'), like ([mcamara/laravel-localization](https://github.com/mcamara/laravel-localization/blob/master/src/Mcamara/LaravelLocalization/LaravelLocalization.php#L50) it should be updated like this
 ```
     'update_on_request' => [
 
