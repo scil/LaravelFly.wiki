@@ -52,7 +52,8 @@ grep  -H -n -r -E "\binclude_once\(|\brequire_once\("  $package_dir
 Woud you like to use `setlocle()` in requests for users from different region? I think you'd better provide this snack on front end, using javascript, like [JsWorld](http://software.dzhuvinov.com/jsworld.html) [Moment.js](http://momentjs.com). If you really want to use it, make sure there is no coroutine jump with it and its usage like `Carbon::now()->formatLocalized('%A %d %B %Y'); `
 (By the way, feel free to use `app()->setLocale`, `app('translator')->setLocale`)
 
-- [ ] [Coroutine Coding Rules](https://github.com/scil/LaravelFly/wiki/Coding-Requirement#2-coroutine-coding-rules)
+- [Coroutine Coding Rules](https://github.com/scil/LaravelFly/wiki/Coding-Requirement#2-coroutine-coding-rules)
+  - [ ] Coroutine does not coexist with route definition in route files
 
 ```
 grep  -H -n -r -E "\bini_set\(|\bsetlocale\(|\bset_include_path\(|\bset_exception_handler\(|\bset_error_handler\("  $package_dir
