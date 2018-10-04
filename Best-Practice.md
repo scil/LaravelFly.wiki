@@ -1,7 +1,5 @@
 1. Edit server conf file fly.conf.php. 
   - Try to keep `const LARAVELFLY_COROUTINE = true;`
-    - edit php.ini
-      `disable_functions="header, setcookie, session_start, session_create_id, http_response_code, set_include_path"`
 
   - Try your best to make as many of the items in LARAVELFLY_SERVICES to be true as possible. ( Exception: 'redis' 'filesystem.cloud' and 'broadcast' to be 'use' when they are used.)
 
