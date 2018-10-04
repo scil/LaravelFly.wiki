@@ -40,7 +40,7 @@ grep  -H -n -r -E "\binclude_once\(|\brequire_once\("  $package_dir
 
 - [ ] decide whether to use coroutine. If you'd like coroutine http client, coroutine db, connections pool, select A.
 
-## B. using coroutine
+## A. using coroutine
 
 - [ ] `const LARAVELFLY_COROUTINE = true;` in fly.conf.php
 
