@@ -1,5 +1,7 @@
 1. Edit server conf file fly.conf.php. 
   - Try to keep `const LARAVELFLY_COROUTINE = true;`
+    - edit php.ini, disable `ini_set` and `setlocale` (to use coroutine, both would better only be used on worker, before any requests)   
+      `disable_functions="header, setcookie, session_start, session_create_id, http_response_code, ini_set, setlocale"`
 
   - Try your best to make as many of the items in LARAVELFLY_SERVICES to be true as possible. ( Exception: 'redis' 'filesystem.cloud' and 'broadcast' to be 'use' when they are used.)
 
