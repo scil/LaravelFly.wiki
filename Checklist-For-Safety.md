@@ -10,7 +10,8 @@
 The best way to disable functions.
 ```
 # php.ini
-disable_functions="header, setcookie, session_start, session_create_id, http_response_code"
+disable_functions="setcookie, session_start, session_create_id, http_response_code"
+# header() is used by artisan serve
 ```
 
 A simple way to find out related functions
