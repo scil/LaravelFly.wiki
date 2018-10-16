@@ -56,6 +56,21 @@ This line avoids error `Call to undefined function tinker()`  when you use php-f
 ```
 This feature uses codes from [laravel-s](https://github.com/hhxsv5/laravel-s).
 
+## Run jobs in a swoole task
+
+1. edit `fly.conf.php'
+```
+'task_worker_num' => 10, // set a reasonable value
+```
+
+2. edit a job file
+```
+    public function __construct()
+    {
+        $this->swoole = true;
+    }
+```
+
 ## Redis Driver supporting coroutine
 
 1. install [hiredis](https://github.com/redis/hiredis)
