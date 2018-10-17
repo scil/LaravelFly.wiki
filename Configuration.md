@@ -67,7 +67,7 @@ This feature uses codes from [laravel-s](https://github.com/hhxsv5/laravel-s).
 ```
     public function __construct()
     {
-        $this->fly = true;
+        $this->swoole = true;
     }
 ```
 
