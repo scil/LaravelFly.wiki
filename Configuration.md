@@ -71,7 +71,7 @@ This feature uses codes from [laravel-s](https://github.com/hhxsv5/laravel-s).
     }
 ```
 
-3. edit config/laravelfly.php
+3. edit config/laravelfly.php (optional)
 ```
     'swoole-job' => [
         'delay' => 0,
