@@ -67,8 +67,19 @@ This feature uses codes from [laravel-s](https://github.com/hhxsv5/laravel-s).
 ```
     public function __construct()
     {
-        $this->swoole = true;
+        $this->fly = true;
     }
+```
+
+3. edit config/laravelfly.php
+```
+    'swoole-job' => [
+        'delay' => 0,
+        'memory' => 128,
+        'timeout' => 60,
+        'tries' => 0,
+    ],
+
 ```
 
 ## Redis Driver supporting coroutine
