@@ -56,7 +56,7 @@ This line avoids error `Call to undefined function tinker()`  when you use php-f
 ```
 This feature uses codes from [laravel-s](https://github.com/hhxsv5/laravel-s).
 
-## Run jobs or events in a swoole task
+## Run jobs or listeners in a swoole task
 
 1. edit `fly.conf.php'
 ```
