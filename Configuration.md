@@ -56,14 +56,17 @@ This line avoids error `Call to undefined function tinker()`  when you use php-f
 ```
 This feature uses codes from [laravel-s](https://github.com/hhxsv5/laravel-s).
 
-## Run jobs in a swoole task
+## Run jobs or events in a swoole task
 
 1. edit `fly.conf.php'
 ```
 'task_worker_num' => 10, // set a reasonable value
 ```
 
-2. edit a job file
+2. edit a job file or event listener file
+
+Event listener should `implements ShouldQueue.
+
 ```
     public function __construct()
     {
@@ -72,6 +75,7 @@ This feature uses codes from [laravel-s](https://github.com/hhxsv5/laravel-s).
 ```
 
 3. edit config/laravelfly.php (optional)
+
 ```
     'swoole-job' => [
         'delay' => 0,
