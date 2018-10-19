@@ -63,18 +63,7 @@ This feature uses codes from [laravel-s](https://github.com/hhxsv5/laravel-s).
 'task_worker_num' => 10, // set a reasonable value
 ```
 
-2. edit a job file or event listener file
-
-Event listener should `implements ShouldQueue.
-
-```
-    public function __construct()
-    {
-        $this->swoole = true;
-    }
-```
-
-3. edit config/laravelfly.php (optional)
+2. edit config/laravelfly.php (optional)
 
 ```
     'swoole-job' => [
@@ -85,6 +74,28 @@ Event listener should `implements ShouldQueue.
     ],
 
 ```
+
+3. for job: edit a job file 
+
+Event listener should `implements ShouldQueue.
+
+```
+    public function __construct()
+    {
+        $this->swoole = true;
+    }
+```
+
+4. for event listener: edit `App\Providers\EventServiceProvider`
+
+```
+    protected $swooleListeners = [
+        'App\Listeners\XxxListener',
+    ];
+
+```
+
+
 
 ## Redis Driver supporting coroutine
 
