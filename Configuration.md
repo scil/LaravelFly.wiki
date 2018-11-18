@@ -99,16 +99,9 @@ Event listener should `implements ShouldQueue.
 
 ## Redis Driver supporting coroutine
 
-1. install [hiredis](https://github.com/redis/hiredis) for swoole <= v4.2.5
-```
-sudo make
-sudo make install
-sudo ldconfig
-```
+1. install swoole with compile option `--enable-async-redis`
 
-2. install swoole with compile option `--enable-async-redis`
-
-3. edit config/database.php
+2. edit config/database.php
 
 ```
 'redis' => [
