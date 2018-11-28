@@ -41,7 +41,7 @@ This line avoids error `Call to undefined function tinker()`  when you use php-f
   - `vendor/scil/laravel-fly-files/offcial_files`
   - `vendor/scil/laravel-fly/tests/offcial_files`
 
-* `composer require --dev "eaglewu/swoole-ide-helper:dev-master"` , which is useful in IDE development.
+* `composer require --dev "shixinke/php-ide-helper"` which is useful in IDE development. An alternative is `eaglewu/swoole-ide-helper:dev-master` .
 
 * Config and restart nginx: swoole http server lacks some http functions, so it's better to use swoole with other http servers like nginx. There is a nginx site conf example at `vendor/scil/laravel-fly/config/nginx+swoole.conf`.
 
