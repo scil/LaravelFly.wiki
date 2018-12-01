@@ -1,3 +1,5 @@
+With swoole workers, we can use php 7.4 Preloading on old versions of php.
+
 ## 1. Laravel application is created `onWorkerStart`
 
 This means: There's an application in each worker process. When a new worker starts, a new application is made.
