@@ -1,4 +1,4 @@
-With swoole workers, we can use php 7.4 Preloading on old versions of php.
+With swoole workers, we can use php 7.4 [Preloading](https://wiki.php.net/rfc/preload) on old versions of php.
 
 ## 1. Laravel application is created `onWorkerStart`
 
