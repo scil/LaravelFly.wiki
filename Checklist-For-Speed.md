@@ -30,7 +30,7 @@
   - [ ] if it has ref attibutes, the ref object must be A COROUTINE-FRIENDLY SERVICE.   
 Give app['events'], it has an attribubte `container`, the container must be also A COROUTINE-FRIENDLY SERVICE. Yes, the container is, as LaravelFly has make necessary refactor.   
 But for third-party services, you should check out if it uses something not COROUTINE-FRIENDLY added by you. 
-    - [ ] Note: if `LARAVELFLY_SERVICES['request'] != true `,  if can not have ref to `app('request') or `app('url')`.
+   - ~~[ ] Note: if `LARAVELFLY_SERVICES['request'] != true `,  if can not have ref to `app('request') or `app('url')`.~~
 
 - [ ] put `Third_Party/ServiceProvider::class => [ 'service_name' => true, ],`
 
@@ -43,7 +43,7 @@ But for third-party services, you should check out if it uses something not CORO
   - [ ] its vars should restore if a change made in a request and harm the next request.
   - [ ] If it has ref attibutes, the ref should be 
     - [ ] a WOKER SERVICE. Like app['events'] has an attribubte `container`, the attribute container must be also A WORKER SERVICE. 
-      - [ ] if `LARAVELFLY_SERVICES['request'] != true `,  `app('request') and `app('url') are not WORKER SERVICEs. Update references to them.
+      - ~~[ ] if `LARAVELFLY_SERVICES['request'] != true `,  `app('request') and `app('url') are not WORKER SERVICEs. Update references to them.~~
     - [ ] or a CLONE SERVICE, and you should [upate ref to CLONE SERVICE](#upate-ref-to-CLONE-SERVICE) 
 
 - [ ] put `Third_Party/ServiceProvider::class => [ 'service_name' => true, ],`
@@ -56,10 +56,10 @@ But for third-party services, you should check out if it uses something not CORO
 
 - [ ] For CLONE SERVICE, if it has ref to other CLONE SERVICEs, update the ref in `update_on_request` in config/laravelfly.php. By default, LaravelFly would output CLONE SERVICEs to console.
 
-  - [ ] If `LARAVELFLY_SERVICES['request'] != true ` and the service has an ref to app('request') or app('url'), like ([mcamara/laravel-localization](https://github.com/mcamara/laravel-localization/blob/master/src/Mcamara/LaravelLocalization/LaravelLocalization.php#L50) it should be updated like this
+  - ~~[ ] If `LARAVELFLY_SERVICES['request'] != true ` and the service has an ref to app('request') or app('url'), like ([mcamara/laravel-localization](https://github.com/mcamara/laravel-localization/blob/master/src/Mcamara/LaravelLocalization/LaravelLocalization.php#L50) it should be updated like this~~
 ```
     'update_on_request' => [
-
+        // not needed anymore, because 'request' and 'url' are always single now
         LARAVELFLY_SERVICES['request'] ? null : [
             'this' => 'laravellocalization',
             'closure' => function () {
