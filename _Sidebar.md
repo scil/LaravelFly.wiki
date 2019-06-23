@@ -17,7 +17,7 @@
   * [events](https://github.com/scil/LaravelFly/wiki/events)
   * [fly()](https://github.com/scil/LaravelFly/wiki/fly-function)
 - Design
-  * [Basicis](https://github.com/scil/LaravelFly/wiki/Design-Basics)
+  * [Basics](https://github.com/scil/LaravelFly/wiki/Design-Basics)
   * [Design Rule](https://github.com/scil/LaravelFly/wiki/Design-Rule)
   * [Data Pollution](https://github.com/scil/LaravelFly/wiki/Data-Pollution)
   * [clone and Stale Reference](https://github.com/scil/LaravelFly/wiki/clone-and-Stale-Reference) 
