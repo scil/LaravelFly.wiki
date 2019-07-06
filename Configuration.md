@@ -12,6 +12,7 @@
 4. Edit app config file `<project_root_dir>/config/laravelfly.php`.   
 Note: items prefixed with "/** depends " deverve your consideration.
 
+5. If you put some custome codes before `$app` in bootstrap\app.php, e.g. definding some const, please copy that to `<project_root_dir>/fly.conf.php`. Also `vendor/scil/laravel-fly/tests/bootstrap.php` for test.
 
 ## Two optional steps to allow you use same code for LaravelFly and PHP-FPM
 
