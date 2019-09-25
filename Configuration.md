@@ -46,6 +46,14 @@ This line avoids error `Call to undefined function tinker()`  when you use php-f
 
 * Config and restart nginx: swoole http server lacks some http functions, so it's better to use swoole with other http servers like nginx. There is a nginx site conf example at `vendor/scil/laravel-fly/config/nginx+swoole.conf`.
 
+* Connection pool.
+```
+'conn_name' => [
+    'driver' => 'mysql',
+    'pool'=>[],
+    ...
+],
+```
 
 * MySql coroutine can be used. Ensure `const LARAVELFLY_COROUTINE = true;` in fly.conf.php, then add 'coroutine' => true, to config/database. This feature is still under dev.
 ```
@@ -55,7 +63,6 @@ This line avoids error `Call to undefined function tinker()`  when you use php-f
     ...
 ],
 ```
-This feature uses codes from [laravel-s](https://github.com/hhxsv5/laravel-s).
 
 ## Run jobs or listeners in swoole tasks
 
