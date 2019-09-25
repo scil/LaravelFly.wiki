@@ -46,12 +46,19 @@ This line avoids error `Call to undefined function tinker()`  when you use php-f
 
 * Config and restart nginx: swoole http server lacks some http functions, so it's better to use swoole with other http servers like nginx. There is a nginx site conf example at `vendor/scil/laravel-fly/config/nginx+swoole.conf`.
 
-* Connection pool.
+* Connection pool. For example:
 ```
-'conn_name' => [
+'mysql' => [
     'driver' => 'mysql',
     'pool'=>[],
     ...
+],
+
+'redis' => [
+    'default' => [
+           'pool'=>[],
+    ]
+    ,
 ],
 ```
 
