@@ -50,7 +50,15 @@ This line avoids error `Call to undefined function tinker()`  when you use php-f
 ```
 'mysql' => [
     'driver' => 'mysql',
-    'pool'=>[],
+    'pool'=>[
+        // a pool uses https://github.com/open-smf/connection-pool
+        'class' => 'LaravelFly\Map\Illuminate\Database\Pool\SmfPool',
+        'minActive'         => 10,
+        'maxActive'         => 30,
+        'maxWaitTime'       => 5,
+        'maxIdleTime'       => 20,
+        'idleCheckInterval' => 10,
+    ],
     ...
 ],
 
