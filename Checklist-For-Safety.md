@@ -94,6 +94,7 @@ Woud you like to use `setlocle()` in requests for users from different region? I
 
 - [Coroutine Coding Rules](https://github.com/scil/LaravelFly/wiki/Coding-Requirement#2-coroutine-coding-rules)
   - [ ] Coroutine does not coexist with route definition in route files
+  - [ ] Coroutine can not be used before requests. That is, coroutine can not used in a service if it booted on WorkerStart. 
 
 Use php directive to find out them.
 ```
