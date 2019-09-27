@@ -32,8 +32,23 @@ a code sample from [psysh](https://github.com/bobthecow/psysh]
     }
 
 ```
-[laravel-web-tinker](https://github.com/spatie/laravel-web-tinker) uses psysh, get user input from this function using `$this->inputBuffer`, finish execution when this function returns `false` which `readline` should supply. But with php cli, `readline` never return `false` unless user press Ctrl-D. Best way is to add `        return false;`
+[laravel-web-tinker](https://github.com/spatie/laravel-web-tinker) uses psysh, get user input from this function using `$this->inputBuffer`, finish execution when this function returns `false` which `readline` should supply. But with php cli, `readline` never return `false` unless user press Ctrl-D. 
 
+Adding `        return false;` is a way. Better to create a new class extending Shell for laravel-web-tinker , otherwise `eval(tinker());` would not work.
+
+```
+// vendor/psy/psysh/src/Shell.php
+    protected function readline()
+    {
+        if (!empty($this->inputBuffer)) {
+            $line = \array_shift($this->inputBuffer);
+            ...
+            return $line;
+        }
+
+        // hack
+        return false;
+```
 
 ## 3. include/require  and (include/require)_once
 
