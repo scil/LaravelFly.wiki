@@ -22,7 +22,7 @@ According to Laruence's blog [Do NOT USE (include/require)_once](http://www.laru
 
 The max size of `GET` request's header is `8KB`.
 
-## 5. Memory Control Requirements
+## 4. Memory Control Requirements
 
 Infinitely appending element into static/global variable will lead to memory leak.
 
@@ -90,6 +90,9 @@ static props should keep consistent.
 ## 2. Coroutine Coding Rules
 
 Mode Map uses coroutine, so different requests can be handled by server concurrently. Suppose the server is handling a request, meet `co::sleep(3)` , then it goes to handle another request, later go back to the first request.
+
+- Coroutine can not be used before requests. That is, coroutine can not used in a service if it booted on WorkerStart. LaravelFly uses `\Co::getUid()` as a key of arrays to store services infomation, `\Co::getUid()` should always returns `1` on WorkerStart.
+
 
 - Coroutine can not be used with route definition in route files, as I've moved coroutine refactor for 'groupStack' in vendor/scil/laravel-fly-files/src/Router.php.
    ```
