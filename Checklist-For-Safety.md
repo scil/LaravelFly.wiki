@@ -43,6 +43,7 @@ grep  -H -n -r -E "\bexit\(|\bdie\(|[^>]header\(|\bsetcookie\(|\bsetrawcookie\(|
 - [ ] ~~flush()/ob_flush()/ob_end_flush()/ob_implicit_flush()~~ for Laravel response, please only use Laravel API
 - [ ] ~~include_once/require_once~~ when including php code files which are not about class/interface/trait/function. See [include_once/require_once](To include the files about class/interface/trait/function)
 
+- [ ] ~~readline~~ [what readline returns](https://github.com/scil/LaravelFly/wiki/Coding-Requirement#2-readline)
 
 Use php directive to find out them.
 ```
