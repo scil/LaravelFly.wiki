@@ -47,7 +47,7 @@ grep  -H -n -r -E "\bexit\(|\bdie\(|[^>]header\(|\bsetcookie\(|\bsetrawcookie\(|
 
 Use php directive to find out them.
 ```
-disable_functions=flush,ob_flush,ob_end_flush,ob_implicit_flush,include_once,require_once
+disable_functions=flush,ob_flush,ob_end_flush,ob_implicit_flush,include_once,require_once,readline
 sudo php -d disable_functions="$disable_functions" vendor/scil/laravel-fly/bin/fly start
 ```
 
@@ -60,6 +60,7 @@ A script.
 
 grep  -H -n -r -E "\bflush\(|\bob_flush\("  $package_dir 
 grep  -H -n -r -E "\binclude_once\(|\brequire_once\("  $package_dir 
+grep  -H -n -r -E "\breadline\("  $package_dir 
 ```
 
 # Constants
