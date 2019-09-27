@@ -10,7 +10,32 @@ http_response_code | Laravel API: setStatusCode(404); or abort(404);
 
 And, do not use flush()/ob_flush()/ob_end_flush()/ob_implicit_flush() for Laravel response.
 
-## 2. include/require  and (include/require)_once
+## 2. readline()
+
+With fpm, readline() returns false; with cli or swoole, it returns user input, or wait all day long...
+
+a code sample from [psysh](https://github.com/bobthecow/psysh]
+```
+// vendor/psy/psysh/src/Shell.php
+    protected function readline()
+    {
+        if (!empty($this->inputBuffer)) {
+            $line = \array_shift($this->inputBuffer);
+            ...
+            return $line;
+        }
+
+        ...
+
+        $line = $this->readline->readline($this->getPrompt());  // readline() is called when $this->readline is instance of GNUReadline.
+
+    }
+
+```
+[laravel-web-tinker](https://github.com/spatie/laravel-web-tinker) uses psysh, get user input from this function using `$this->inputBuffer`, finish execution when this function returns `false` which `readline` should supply. But with php cli, `readline` never return `false` unless user press Ctrl-D. Best way is to add `        return false;`
+
+
+## 3. include/require  and (include/require)_once
 
 According to Laruence's blog [Do NOT USE (include/require)_once](http://www.laruence.com/2012/09/12/2765.html)
 
@@ -18,11 +43,11 @@ According to Laruence's blog [Do NOT USE (include/require)_once](http://www.laru
 
 - In the multi-process mode, the child process inherits the parent process resource. Once the parent process includes a file that needs to be executed, the child process will directly return true when it uses require_once(), causing the file to fail to execute. Now, you need to use include/require.
 
-## 3. cookie size
+## 4. cookie size
 
 The max size of `GET` request's header is `8KB`.
 
-## 4. Memory Control Requirements
+## 5. Memory Control Requirements
 
 Infinitely appending element into static/global variable will lead to memory leak.
 
