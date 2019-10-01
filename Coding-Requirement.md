@@ -14,7 +14,7 @@ And, do not use flush()/ob_flush()/ob_end_flush()/ob_implicit_flush() for Larave
 
 With fpm, readline() returns false; with cli or swoole, it returns user input, or wait all day long...
 
-a code sample from [psysh](https://github.com/bobthecow/psysh] v1.5.0
+a code sample from [psysh](https://github.com/bobthecow/psysh) v1.5.0
 ```
 // vendor/psy/psysh/src/Shell.php
     protected function readline()
