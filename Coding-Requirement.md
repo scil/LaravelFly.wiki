@@ -14,7 +14,7 @@ And, do not use flush()/ob_flush()/ob_end_flush()/ob_implicit_flush() for Larave
 
 With fpm, readline() returns false; with cli or swoole, it returns user input, or wait all day long...
 
-a code sample from [psysh](https://github.com/bobthecow/psysh]
+a code sample from [psysh](https://github.com/bobthecow/psysh] v1.5.0
 ```
 // vendor/psy/psysh/src/Shell.php
     protected function readline()
@@ -25,30 +25,16 @@ a code sample from [psysh](https://github.com/bobthecow/psysh]
             return $line;
         }
 
-        ...
+        // added in v1.5.1
+        return false;
 
         $line = $this->readline->readline($this->getPrompt());  // readline() is called when $this->readline is instance of GNUReadline.
 
     }
 
 ```
-[laravel-web-tinker](https://github.com/spatie/laravel-web-tinker) uses psysh, get user input from this function using `$this->inputBuffer`, finish execution when this function returns `false` which `readline` should supply. But with php cli, `readline` never return `false` unless user press Ctrl-D. 
+[laravel-web-tinker](https://github.com/spatie/laravel-web-tinker) v1.5.0 uses psysh, get user input from this function using `$this->inputBuffer`, finish execution when this function returns `false` which `readline` should supply. But with php cli, `readline` never return `false` unless user press Ctrl-D. 
 
-Adding `        return false;` is a way. Better to create a new class extending Shell for laravel-web-tinker , otherwise `eval(tinker());` would not work.
-
-```
-// vendor/psy/psysh/src/Shell.php
-    protected function readline()
-    {
-        if (!empty($this->inputBuffer)) {
-            $line = \array_shift($this->inputBuffer);
-            ...
-            return $line;
-        }
-
-        // hack
-        return false;
-```
 
 ## 3. include/require  and (include/require)_once
 
